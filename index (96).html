@@ -1,0 +1,828 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Лексикологія: тренажер НМТ</title>
+<meta name="description" content="Інтерактивний тренажер із лексикології для підготовки до НМТ: ілюстрований словник лексичних помилок, теорія, вправи й тести з поясненнями.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Open+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap">
+<style>
+:root{color-scheme:light;--p:#9929e2;--dk:#7a1cba;--deep:#3a1058;--lav:#f7ecfe;--lav2:#ead0fa;--line:#d3b0ea;--ink:#1c0b28;--mute:#64507a;--ok:#17794a;--okb:#e4f6ea;--bad:#c42640;--badb:#fdeaec;--sun:#ffc93c;--h:Montserrat,"Open Sans",Arial,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:84px;-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.55 "Open Sans",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:var(--h);line-height:1.15;margin:0;text-wrap:balance}
+h2{font-size:clamp(26px,3.6vw,38px);font-weight:800}h3{font-size:clamp(18px,2vw,21px);font-weight:700}
+p{margin:0}button,input{font:inherit;color:inherit}button{cursor:pointer;touch-action:manipulation}a{color:var(--dk)}[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px;box-shadow:0 0 0 2px var(--deep)}
+.in{max-width:1180px;margin:0 auto;padding-inline:max(4vw,16px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 24px;border-radius:10px;border:2px solid var(--p);background:var(--p);color:#fff;font-weight:700;text-decoration:none;line-height:1.2}
+.btn:hover{background:var(--dk);border-color:var(--dk)}.btn.gh{background:#fff;color:var(--dk)}.btn.gh:hover{background:var(--lav)}.btn:disabled{opacity:.45;cursor:default}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+main>section{padding-block:clamp(28px,4vw,56px) clamp(48px,6vw,80px)}
+.lead{font-size:17px;color:var(--mute);max-width:64ch;margin-top:10px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* меню: угорі на ноутбуці й планшеті, внизу на телефоні */
+#top{position:sticky;top:0;z-index:20;background:var(--deep);color:#fff}
+#top .in{display:flex;align-items:center;gap:20px;min-height:64px}
+#top .logo{font:800 18px/1.1 var(--h);color:#fff;text-decoration:none;white-space:nowrap}
+#nav{display:flex;gap:4px;margin-left:auto}
+#nav a{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:8px;color:#ecd8fa;text-decoration:none;font-weight:600;font-size:15px;position:relative}
+#nav a:hover{background:#ffffff1a}#nav a[aria-current=page]{background:#fff;color:var(--deep)}
+#nav svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;display:none}
+#nav i{font-style:normal;background:var(--sun);color:var(--deep);border-radius:99px;font-size:13px;font-weight:700;line-height:20px;min-width:20px;text-align:center;padding:0 5px}
+@media (max-width:760px){
+ #top{position:static}#top .in{min-height:54px}
+ #nav{position:fixed;inset:auto 0 0 0;z-index:30;margin:0;background:var(--deep);padding:4px 6px calc(4px + env(safe-area-inset-bottom,0px));gap:2px}
+ #nav a{flex:1;flex-direction:column;justify-content:center;gap:2px;padding:4px 2px;font-size:13px;min-height:54px}#nav svg{display:block}
+ #nav i{position:absolute;top:2px;left:calc(50% + 6px)}
+ body{padding-bottom:calc(64px + env(safe-area-inset-bottom,0px))}html{scroll-padding:16px 0 80px}
+}
+
+/* морфемні позначки */
+.w{display:inline-flex;align-items:baseline;font-weight:700;white-space:nowrap;vertical-align:bottom;padding-top:.55em}
+.w span{position:relative;padding:0 .05em}
+.w svg{position:absolute;left:0;right:0;top:-.42em;width:100%;height:.5em;fill:none;stroke:var(--p);stroke-width:2.4;overflow:visible}
+.w svg *{vector-effect:non-scaling-stroke}
+.w .z{border:2px solid var(--p);padding:0 .14em;margin-left:.1em;line-height:1.15;border-radius:2px}
+.w .z.nul{min-width:.75em;color:transparent}
+
+.art{display:block;width:100%;height:auto;border-radius:8px;aspect-ratio:4/3;overflow:hidden}
+.pr.p3{grid-template-columns:repeat(3,minmax(0,1fr))}@media (max-width:760px){.pr.p3{grid-template-columns:1fr 1fr}}@media (max-width:420px){.pr.p3{grid-template-columns:1fr}}
+.wr{color:var(--bad);text-decoration:line-through;text-decoration-thickness:2px}.gd{color:var(--ok)}.de h3 span{display:block}.de h3 .gd::before{content:"→ "}#gs button{display:flex;flex-direction:column;justify-content:flex-start}.gal .ar,.gal .ar button{flex:none}.de .tg{font-size:14px;color:var(--mute)}.de .x .gd,.show .gd{font-weight:700}#hx .gd{display:inline}.show .bad{background:var(--badb);border-bottom:3px solid var(--bad);padding:0 .15em}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chips button{border:2px solid var(--line);background:#fff;border-radius:99px;min-height:44px;padding:4px 16px;font-weight:600;font-size:15px}.chips button:hover{border-color:var(--p)}.chips [aria-pressed=true]{background:var(--p);border-color:var(--p);color:#fff}
+@media (max-width:760px){.chips{flex-wrap:nowrap;overflow-x:auto;margin-inline:calc(-1*max(4vw,16px));padding-inline:max(4vw,16px);scrollbar-width:none}.chips button{flex:none}}
+</style>
+</head>
+<body>
+<header id="top"><div class="in"><a class="logo" href="#start">Лексикологія</a>
+<nav id="nav" aria-label="Розділи">
+<a href="#dict"><svg viewBox="0 0 24 24"><path d="M12 6c-2-2-5-2.500-9-2.500V18c4 0 7 .5 9 2.500 2-2 5-2.500 9-2.500V3.500C17 3.500 14 4 12 6zM12 6v14"/></svg>Словник</a>
+<a href="#theory"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.500 10.900V16h7v-2.100A6 6 0 0 0 12 3z"/></svg>Теорія</a>
+<a href="#train"><svg viewBox="0 0 24 24"><path d="M4 9v6M7 6v12M17 6v12M20 9v6M7 12h10"/></svg>Вправи</a>
+<a href="#test"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8l3 3M11 8l-3 3M14 9.500h3M8 15h3v3H8zM14 16.500h3"/></svg>Тести</a>
+<a href="#mistakes"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.500-5.800M4 4v4h4"/></svg>Повтори<i id="mc" hidden></i></a>
+</nav></div></header>
+<main>
+<style>
+#start{padding:0}
+.hero{background:var(--deep);color:#fff}
+.hero .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(24px,4vw,56px);align-items:center;padding-block:clamp(28px,5vw,64px)}
+.hero h1{font-size:clamp(32px,4.6vw,52px);font-weight:800;line-height:1.05}.hero p{color:#ecd8fa;margin:16px 0 24px;font-size:17px;max-width:48ch}
+.hero .row a.gh{background:none;color:#fff;border-color:#ffffff88}.hero .row a.gh:hover{background:#ffffff1f}
+/* бланк */
+.blank{background:#fff;color:var(--ink);border-radius:6px;padding:clamp(18px,2.6vw,30px);position:relative}
+.blank::before,.blank::after{content:"";position:absolute;bottom:14px;width:14px;height:14px;background:#111}.blank::before{left:14px}.blank::after{right:14px}
+.blank .hd{display:flex;justify-content:space-between;gap:12px;font-weight:700;font-size:15px;border-bottom:2px solid var(--ink);padding-bottom:10px}
+#hw{display:flex;justify-content:center;align-items:baseline;padding:clamp(48px,7vw,78px) 0 14px;font:800 clamp(26px,4.5vw,50px)/1.1 var(--h)}
+#hw button{position:relative;border:0;background:none;padding:4px 3px;font-weight:inherit;min-height:44px;border-radius:4px}#hw button:hover,#hw .on{background:var(--sun)}
+#hw svg{position:absolute;left:0;top:-.62em;width:100%;height:.6em;fill:none;stroke:var(--p);stroke-width:4;overflow:visible}#hw svg *{vector-effect:non-scaling-stroke}
+#hw .z{border:4px solid var(--p);margin-left:5px;padding:0 6px}#hw .nul{min-width:32px;color:transparent}
+#hx{min-height:78px;text-align:center;padding:10px 6px 0;font-size:16px}#hx b{display:block;font-size:18px;color:var(--dk)}
+.blank .row{justify-content:center;margin:6px 0 24px}
+.map{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-bottom:2px solid var(--line)}
+.map a{padding:26px 22px;text-decoration:none;color:var(--ink);border-right:2px solid var(--line);display:block}.map a:last-child{border:0}.map a:hover{background:var(--lav)}
+.map b{display:block;font:800 clamp(30px,4vw,44px)/1 var(--h);color:var(--p);margin-bottom:8px}.map span{display:block;color:var(--mute);font-size:15px;margin-top:4px}
+.map strong{font-size:18px}
+.prg{padding-block:clamp(28px,4vw,52px)}
+.bars{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 48px;margin-top:20px}
+.bars button{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;text-align:left;border:0;background:none;padding:10px 0;min-height:52px;width:100%}.bars button:hover span:first-child{color:var(--dk);text-decoration:underline}
+.bars u{grid-column:1/-1;height:12px;background:var(--lav2);border-radius:3px;overflow:hidden;display:block}.bars u i{display:block;height:100%;background:var(--p)}.bars .g u i{background:var(--ok)}
+.bars em{font-style:normal;font-weight:700}
+@media (max-width:900px){.hero .in{grid-template-columns:1fr}.map{grid-template-columns:1fr 1fr}.map a:nth-child(2){border-right:0}.map a:nth-child(-n+2){border-bottom:2px solid var(--line)}}
+@media (max-width:600px){.bars{grid-template-columns:1fr}.map a{padding:18px 14px}.hero .btn{flex:1 1 100%}}
+
+.blank{padding-bottom:40px}#hg{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}#hg button{border:2px solid var(--line);background:#fff;border-radius:8px;min-height:48px;padding:6px 12px;font-weight:700;line-height:1.25}#hg button:hover:enabled{border-color:var(--p);background:var(--lav)}#hg button:disabled{color:inherit;cursor:default}
+#hx{min-height:84px;text-align:left;padding:12px 0 8px}#hx b{font-size:17px}.blank .art{margin-top:14px}.blank .row{margin:0}
+.rst{margin-top:26px}.rst .q0{border:2px solid var(--bad);background:var(--badb);border-radius:10px;padding:18px 20px}.rst .q0 b{font:700 18px/1.3 var(--h)}.rst .q0 p{margin:6px 0 14px}.rst .del{background:var(--bad);border-color:var(--bad)}.rst .del:hover{background:#9d1c31;border-color:#9d1c31}.rst .dn{color:var(--ok);font-weight:700}
+.gal{background:var(--lav);padding:clamp(28px,4vw,48px) 0}.gal .hd2{display:flex;justify-content:space-between;align-items:center;gap:16px}
+.gal .ar{display:flex;gap:8px}.gal .ar button{width:48px;height:48px;border-radius:10px;border:2px solid var(--p);background:#fff;color:var(--dk);font-size:22px;font-weight:700}
+#gs{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:20px max(4vw,16px) 8px;scroll-padding-inline:max(4vw,16px)}
+#gs button{flex:0 0 min(260px,72vw);scroll-snap-align:start;border:0;background:#fff;border-radius:10px;padding:8px 8px 14px;text-align:left}#gs button:hover b{text-decoration:underline}#gs b,#gs span{display:block;padding:0 6px}#gs b{font:700 16px/1.3 var(--h);margin-top:10px}#gs span{font-size:15px;color:var(--mute);line-height:1.4;margin-top:4px}
+@media (min-width:1212px){#gs{padding-inline:calc((100vw - 1180px)/2 + 4vw);scroll-padding-inline:calc((100vw - 1180px)/2 + 4vw)}}
+@media (max-width:420px){#hg{grid-template-columns:1fr}}
+</style>
+<section id="start">
+ <div class="hero"><div class="in">
+  <div><h1>Лексикологія: слово на своєму місці</h1><p>Вчися бачити лексичні помилки, розрізняти пароніми та добирати синоніми. У словнику — <span id="n0"></span> з тестів НМТ і конспектів.</p>
+  <div class="row"><button class="btn" data-sim style="background:var(--sun);border-color:var(--sun);color:var(--deep)">Пройти міні-НМТ</button><a class="btn gh" href="#dict">Словник помилок</a></div></div>
+  <div class="blank"><div class="hd"><span>Яка помилка ожила на малюнку?</span></div><div id="ha"></div><div id="hg"></div><div id="hx" aria-live="polite"></div><div class="row"><button class="btn gh" id="hb">Інший малюнок</button></div></div>
+ </div></div>
+ <div class="map" id="map"></div>
+ <div class="prg in"><h2>Що вже засвоєно</h2><p class="lead">Частка слів і висловів, які ти востаннє визначив або визначила правильно. Натисни рядок, щоб перейти до цієї теми.</p><div class="bars" id="bars"></div><div class="rst"></div></div>
+ <div class="gal"><div class="in hd2"><h2>Якби помилки ожили</h2><div class="ar"><button id="gp" aria-label="Попередні">←</button><button id="gn" aria-label="Наступні">→</button></div></div><div id="gs" tabindex="0" aria-label="Галерея"></div></div>
+</section>
+
+<style>
+.find{display:flex;flex-wrap:wrap;gap:12px;margin:24px 0 14px}.find input{flex:1 1 260px;min-height:52px;border:2px solid var(--p);border-radius:10px;padding:8px 16px;font-size:18px;background:#fff}
+#abc{display:flex;flex-wrap:wrap;gap:4px;margin:14px 0}#abc button{width:44px;height:44px;border:0;background:var(--lav);border-radius:6px;font-weight:700}#abc button:hover{background:var(--lav2)}#abc [aria-pressed=true]{background:var(--p);color:#fff}
+@media (max-width:760px){#abc{flex-wrap:nowrap;overflow-x:auto;margin-inline:calc(-1*max(4vw,16px));padding-inline:max(4vw,16px);scrollbar-width:none}#abc button{flex:none}}
+.dh{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between;margin:18px 0}
+#dl{columns:3 300px;column-gap:16px}.de{break-inside:avoid;border:2px solid var(--line);border-radius:10px;padding:16px 18px;margin-bottom:16px;position:relative;scroll-margin-top:90px}.de .art{margin-bottom:12px}.de h3{padding-right:42px;font-size:19px}.de p{margin-top:6px}.de .x{color:var(--mute);font-size:15px}.de .x b{color:var(--dk)}.de .y{font-size:15px}.de .y button{border:0;background:none;padding:2px 0;color:var(--dk);font-weight:600;text-decoration:underline;text-align:left;min-height:28px}
+.de .st{position:absolute;right:8px;bottom:8px;display:none}.de.a .fv{top:auto}.fv{float:right;margin:-8px -10px 0 0;width:44px;height:44px;border:0;background:none;padding:10px}.fv svg{width:24px;height:24px;fill:#fff;stroke:var(--p);stroke-width:2}.fv[aria-pressed=true] svg{fill:var(--sun);stroke:#b07a1e}
+.de.k::after{content:"засвоєно";display:inline-block;margin-top:10px;background:var(--okb);color:var(--ok);font-size:14px;font-weight:700;border-radius:4px;padding:1px 8px}
+</style>
+<section id="dict" hidden><div class="in"><div id="bk0" hidden><button class="btn" id="bkb"></button></div><h2>Словник лексичних помилок</h2><p class="lead">Помилки з тестів НМТ і ЗНО та з матеріалів курсу. Шукай і за помилковим словом, і за правильним. Словник доступний будь-коли: твоє завдання нікуди не зникне.</p>
+<div class="find"><input id="ds" type="search" placeholder="Наприклад: участь або олія" aria-label="Пошук у словнику" autocomplete="off"></div>
+<div class="chips" id="dt" role="group" aria-label="Теми"></div><div id="abc" role="group" aria-label="Літери"></div>
+<div class="dh"><b id="dn" role="status"></b><button class="btn" id="dgo">Тренувати цю добірку</button></div><div id="dl"></div></div></section>
+
+<style>
+#theory .g{display:grid;grid-template-columns:250px minmax(0,1fr);gap:clamp(24px,4vw,56px);margin-top:28px;align-items:start}
+#toc{position:sticky;top:84px;display:grid;gap:2px}
+#toc button{text-align:left;border:0;background:none;padding:10px 14px;min-height:44px;border-radius:8px;font-weight:600;font-size:15px;line-height:1.3}#toc button:hover{background:var(--lav)}#toc .on{background:var(--p)!important;color:#fff}
+.th{display:grid;gap:22px;padding-bottom:44px;margin-bottom:44px;border-bottom:2px solid var(--line);scroll-margin-top:84px}.th:last-child{border:0;margin:0;padding:0}
+.th p,.th li{max-width:72ch}.th ul{margin:0;padding-left:22px}.th li+li{margin-top:6px}.th>p i,.th li i,td i,.nt i{color:var(--dk);font-weight:600;font-style:normal}
+table{border-collapse:collapse;width:100%}th{background:var(--deep);color:#fff;text-align:left;font-weight:700;padding:10px 14px}td{border-bottom:1px solid var(--line);padding:12px 14px;vertical-align:top}td:first-child{font-weight:700}
+.nt{background:#fff3cd;border-radius:8px;padding:16px 20px;max-width:none!important}.nt b{display:block;margin-bottom:2px}
+.f{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.f>div{background:var(--lav);border-radius:8px;padding:18px}.f b{font:800 clamp(18px,2vw,23px)/1.25 var(--h);display:block;margin-bottom:8px}.f b u{text-decoration:none;color:var(--p)}
+.sg{display:flex;flex-wrap:wrap;gap:20px 40px;font-size:26px;padding:6px 0}
+.sg small{display:block;font-size:14px;color:var(--mute);margin-top:4px;font-weight:400}
+.ex{display:flex;flex-wrap:wrap;gap:8px}.ex span{background:var(--lav);border-radius:6px;padding:5px 11px;font-weight:600}
+@media (max-width:900px){#theory .g{grid-template-columns:minmax(0,1fr);margin-top:18px}#toc{top:64px;z-index:5;display:flex;overflow-x:auto;background:#fff;margin-inline:calc(-1*max(4vw,16px));padding:8px max(4vw,16px);border-bottom:2px solid var(--line);scrollbar-width:none}#toc button{flex:none;white-space:nowrap}.th{scroll-margin-top:150px}}
+@media (max-width:760px){#toc{top:0}.th{scroll-margin-top:76px}}
+@media (max-width:640px){.f{grid-template-columns:1fr}
+ .st thead{display:none}.st tr{display:block;padding:12px 0;border-bottom:1px solid var(--line)}.st td{display:block;border:0;padding:2px 0}.st td:first-child{font-size:18px;color:var(--dk)}}
+
+.ct{display:grid;grid-template-columns:1fr 1fr;gap:0;border:2px solid var(--line);border-radius:10px;overflow:hidden}.ct>div{padding:18px 20px}.ct>div+div{background:var(--lav)}.ct b{display:block;font:800 19px/1.3 var(--h);margin-bottom:6px}
+.pr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.pr>div{background:var(--lav);border-radius:8px;padding:12px 16px}.pr em{font-style:normal;color:var(--p);font-weight:700}
+.tr3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.tr3 figure{margin:0}.tr3 figcaption{font-size:15px;margin-top:8px}
+@media (max-width:640px){.pr,.ct{grid-template-columns:1fr}.tr3{grid-template-columns:1fr 1fr}}
+#hom{grid-template-columns:repeat(4,minmax(0,1fr))}@media (max-width:640px){#hom{grid-template-columns:1fr 1fr}}
+#hk{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px;margin-top:28px}
+#hk>article{grid-column:span 4;background:var(--lav);border-radius:12px;padding:22px;display:flex;flex-direction:column;gap:10px}
+#hk>.xl{grid-column:span 8;background:var(--deep);color:#fff;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:20px;align-items:center}#hk .xl svg{width:100%;height:auto;display:block}
+#hk>article:last-child{grid-column:1/-1}#hk .y{background:var(--sun)}#hk .d{margin-top:auto;font-weight:700;border-top:2px solid #3a105833;padding-top:10px}
+@media (max-width:960px){#hk>article{grid-column:span 6}#hk>.xl{grid-column:1/-1}}
+@media (max-width:640px){#hk>article{grid-column:1/-1}#hk>.xl{grid-template-columns:1fr}}
+
+#hk{margin-top:0;grid-template-columns:repeat(2,minmax(0,1fr))}#hk>article,#hk>article:last-child{grid-column:auto}
+@media (max-width:640px){#hk{grid-template-columns:1fr}}
+</style>
+<section id="theory" hidden><div class="in"><h2>Теорія без зайвого</h2><p class="lead">Коротко з конспектів, із прикладами, які трапляються в тестах.</p>
+<div class="g"><nav id="toc" aria-label="Теми теорії"></nav><div id="ths">
+<article class="th" id="th-1" data-n="Значення слова"><h3>Лексикологія і значення слова</h3>
+<p><b>Лексикологія</b> вивчає словниковий склад мови. <b>Лексичне значення</b> — те, що слово означає, <b>граматичне</b> — його рід, число, відмінок тощо.</p>
+<div class="ct"><div><b>Лексичне</b>осінь — пора року між літом і зимою</div><div><b>Граматичне</b>осінь — іменник жіночого роду, однина, називний відмінок, III відміна</div></div>
+<ul><li><b>Однозначні</b> слова мають одне значення, <b>багатозначні</b> — кілька.</li><li><b>Пряме</b> значення основне: <i>крила птаха, свіжий хліб</i>.</li><li><b>Переносне</b> виникло на його основі: <i>крила мрії, теплі спогади, гострий біль</i>.</li></ul></article>
+
+<article class="th" id="th-2" data-n="Синоніми й антоніми"><h3>Синоніми й антоніми</h3>
+<div class="ct"><div><b>Синоніми</b>різні слова з однаковим або близьким значенням: красивий, гарний, привабливий, чарівний</div><div><b>Антоніми</b>слова з протилежним значенням: любов — ненависть, говорити — мовчати</div></div>
+<p>Пари з тестів і конспектів:</p><div class="pr" id="syn"></div></article>
+
+<article class="th" id="th-3" data-n="Омоніми"><h3>Омоніми: мовні двійники</h3><p>Однаково звучать або пишуться, але мають різні, не пов’язані значення.</p>
+<div class="tr3" id="hom"></div>
+<table class="st"><thead><tr><th>Вид</th><th>Ознака</th><th>Приклад</th></tr></thead><tbody><tr><td>Повні</td><td>збігаються в усіх формах</td><td>коса (дівоча) — коса (інструмент)</td></tr><tr><td>Омоформи</td><td>збігаються лише в окремих формах</td><td>ніс (частина обличчя) — ніс (від «нести»)</td></tr><tr><td>Омографи</td><td>однаковий напис, різний наголос</td><td>а́тлас (карти) — атла́с (тканина)</td></tr><tr><td>Омофони</td><td>однакове звучання, різний напис</td><td>сонце — сон це</td></tr></tbody></table>
+<p class="nt"><b>Омонім чи багатозначне слово?</b>Якщо значення пов’язані, слово багатозначне: <i>крило птаха — крило літака</i>. Якщо зв’язку немає, це омоніми.</p></article>
+
+<article class="th" id="th-4" data-n="Пароніми"><h3>Пароніми</h3><p>Схожі за звучанням, але різні за значенням слова. Їх легко сплутати, тому вчи парами.</p>
+<table class="st" id="par"><thead><tr><th>Пара</th><th>Значення</th></tr></thead><tbody></tbody></table></article>
+
+<article class="th" id="th-5" data-n="Іншомовні слова"><h3>Іншомовні слова та українські відповідники</h3><p>За походженням лексика буває <b>власне українською</b> (<i>лелека, берегти, мрія</i>) і <b>запозиченою</b> (<i>біологія, фільм, аеропорт</i>). На НМТ часто просять дібрати відповідник:</p><div class="pr p3" id="for"></div></article>
+
+<article class="th" id="th-6" data-n="Старі й нові слова"><h3>Активна й пасивна лексика</h3><p><b>Активна</b> — слова, зрозумілі всім. <b>Пасивна</b> — ті, що вийшли з ужитку або щойно з’явилися.</p>
+<table class="st"><thead><tr><th>Група</th><th>Як упізнати</th><th>Приклади</th></tr></thead><tbody><tr><td>Історизми</td><td>зник сам предмет чи явище</td><td>жупан, війт, мушкет, кольчуга, соха, кріпак</td></tr><tr><td>Архаїзми</td><td>предмет є, але назву замінило інше слово</td><td>зигзиця — зозуля, лицедій — актор, зріти — бачити, ректи — говорити, перст — палець</td></tr><tr><td>Неологізми</td><td>нове слово, ще не звичне для всіх</td><td>рерайтер, хедхантер, кіберпрофайлер</td></tr></tbody></table></article>
+
+<article class="th" id="th-7" data-n="Стилі"><h3>Де доречне слово</h3>
+<table class="st"><thead><tr><th>Лексика</th><th>Приклади</th></tr></thead><tbody><tr><td>Нейтральна</td><td>говорити, книга, чорний</td></tr><tr><td>Офіційно-ділова</td><td>закон, наказ, заява, протокол, посвідчення</td></tr><tr><td>Наукова</td><td>аргумент, дослід, іменник, клітина, радіус</td></tr><tr><td>Суспільно-політична</td><td>парламент, вибори, народний депутат, преса</td></tr><tr><td>Професіоналізми</td><td>клава (клавіатура), вінт (жорсткий диск), мама (материнська плата)</td></tr><tr><td>Діалектизми</td><td>легінь — хлопець, кичера — гора, ґринджоли — сани, бусел — лелека, когут — півень</td></tr><tr><td>Жаргонізми</td><td>шпора, зашквар, агритися</td></tr><tr><td>Просторічні слова</td><td>перекручені та росіянізми: бумага, окруженіє, калідор. Їх уникаємо</td></tr></tbody></table></article>
+
+<article class="th" id="th-8" data-n="Лексичні помилки"><h3>Види лексичних помилок</h3><p><b>Лексична помилка</b> — слово в невластивому значенні, зайвий повтор, зайве або перекручене слово.</p>
+<table class="st"><thead><tr><th>Вид</th><th>Що не так</th><th>Приклад</th></tr></thead><tbody><tr><td>Тавтологія</td><td>повтор слова або спільнокореневих поруч</td><td>робити роботу → виконувати роботу</td></tr><tr><td>Плеоназм</td><td>друге слово дублює зміст першого</td><td>вільна вакансія → вакансія; молодий юнак → юнак</td></tr><tr><td>Багатослів’я</td><td>зайве уточнення</td><td>у травні місяці → у травні; долоні рук → долоні</td></tr><tr><td>Невластиве значення</td><td>слово існує, але означає інше</td><td>рахую → вважаю; вірна відповідь → правильна; здавати іспит → складати</td></tr><tr><td>Ненормативні слова та кальки</td><td>такого слова чи вислову в літературній мові немає</td><td>міроприємство → захід; приймати участь → брати участь</td></tr></tbody></table>
+<div class="tr3" data-art="вільна вакансія|здавати іспит|спускатися вниз"></div>
+<p class="nt"><b>У словнику ми об’єднали групи</b>«Зайве слово» — це тавтологія, плеоназм і багатослів’я разом: межа між ними умовна, а виправляють їх однаково.</p></article>
+
+<article class="th" id="th-9" data-n="Гнізда дієслів"><h3>Відкрити, відчинити чи розгорнути?</h3><p>Такі дієслова в тестах плутають найчастіше.</p>
+<table class="st" id="lk"><thead><tr><th>Дієслово</th><th>З чим уживаємо</th></tr></thead><tbody></tbody></table></article>
+
+<article class="th" id="th-10" data-n="Лайфхаки"><h3>Лайфхаки для завдань НМТ</h3><div id="hk">
+<article class="y"><h3>Поясни іменник</h3><p>Скажи, що він означає. Якщо прикметник уже є в поясненні, він зайвий.</p><p class="d">вакансія = вільне місце → «вільна» зайве</p></article>
+<article><h3>Полювання на -ючий</h3><p>Активні дієприкметники на -учий, -ючий майже завжди помилкові. Заміни їх прикметником або іменником.</p><p class="d">оточуючий → навколишній, бажаючий → охочий</p></article>
+<article><h3>Час чи протяг</h3><p>На протязі дме вітер. Про час кажемо «протягом» або «упродовж».</p><p class="d">протягом місяця, два роки тому</p></article>
+<article><h3>Завдяки = дякую</h3><p>Якщо за таке не дякують, пиши «через».</p><p class="d">завдяки підтримці, але через помилку</p></article>
+<article><h3>Буквальна картинка</h3><p>Уяви вислів дослівно. Якщо вийшов мультфільм, шукай іншого слова.</p><p class="d">перевести текст — за руку через дорогу?</p></article>
+<article class="y"><h3>Розшифруй скорочення</h3><p>У GPS уже є «система», у VIP — «персона», у CD — «диск».</p><p class="d">IT-компанія — правильно, бо «компанії» там немає</p></article>
+<article><h3>Пароніми — у пари</h3><p>До кожного слова тримай одне звичне сполучення.</p><p class="d">громадський транспорт — громадянський обов’язок</p></article>
+<article><h3>«Є» замість «являється»</h3><p>Побачив або побачила «являється» — помилку знайдено. Являються лише привиди й сни.</p><p class="d">Книжка є джерелом знань</p></article>
+</div></article>
+</div></div></div></section>
+
+<style>
+.list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:28px}
+.list button{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;text-align:left;background:#fff;border:2px solid var(--line);border-radius:10px;padding:18px 20px;align-items:start}.list button:hover{border-color:var(--p);background:var(--lav)}
+.list b{font:700 18px/1.25 var(--h)}.list span{color:var(--mute);grid-column:1}.list em{font-style:normal;font-weight:700;color:var(--dk);grid-row:1;grid-column:2;white-space:nowrap}
+.list .big{grid-column:1/-1;background:var(--deep);border-color:var(--deep);color:#fff;padding:24px}.list .big span,.list .big em{color:#ecd8fa}.list .big:hover{background:#4d1874}.list .big b{font-size:22px}
+@media (max-width:720px){.list{grid-template-columns:1fr}}
+/* вікно завдання */
+.card{border:2px solid var(--line);border-radius:12px;padding:clamp(18px,3vw,32px);margin-top:18px}
+.hdr{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;justify-content:space-between}.hdr h2{font-size:clamp(21px,2.6vw,28px)}
+.bk{border:0;background:none;color:var(--dk);font-weight:700;min-height:44px;padding:0}.bk:hover{text-decoration:underline}
+.pb{height:10px;background:var(--lav2);border-radius:3px;overflow:hidden;margin-top:14px}.pb i{display:block;height:100%;background:var(--p);transition:width .3s}
+.ask{font-size:17px;font-weight:600;margin-bottom:18px}
+.show{display:flex;flex-wrap:wrap;gap:10px 34px;justify-content:center;align-items:center;text-align:center;padding:clamp(14px,3vw,30px) 0 clamp(20px,3vw,34px);font-size:clamp(25px,4.4vw,42px);font-weight:700;font-family:var(--h);line-height:1.2}.show b.big{font-weight:800}.show u{text-decoration-color:var(--p);text-decoration-thickness:4px;text-underline-offset:6px}
+.show .gp{display:inline-block;min-width:1.4em;border-bottom:4px solid var(--p);color:var(--dk);text-align:center;line-height:1.05}
+.pk{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:10px}
+.pk button{min-height:54px;border:2px solid var(--line);background:#fff;border-radius:10px;padding:10px 16px;font-weight:700;text-align:center;line-height:1.3}.pk button:hover:enabled{border-color:var(--p);background:var(--lav)}.pk button:disabled{cursor:default;color:inherit}
+.pk small{display:block;font-weight:400;font-size:14px;margin-top:6px}
+.ok{background:var(--okb)!important;border-color:var(--ok)!important}.no{background:var(--badb)!important;border-color:var(--bad)!important}
+.fb{border:2px solid;border-radius:10px;padding:16px 20px;margin-top:18px;display:grid;gap:6px}.fb>b{font:700 18px/1.3 var(--h)}.fb.ok>b{color:var(--ok)}.fb.no>b{color:var(--bad)}
+.act{margin-top:18px;justify-content:flex-end}
+.rx{display:flex;justify-content:center;align-items:flex-end;flex-wrap:wrap;font:800 clamp(28px,6vw,54px)/1.1 var(--h);padding:56px 0 30px}.rx .w{padding:0;font-weight:800}.rx .cur{background:var(--sun);border-radius:4px}.rx .off{color:#64507a99}
+.rx .w svg{stroke-width:4;top:-.5em}.rx .w .z{border-width:4px}.rx .qz{border:3px dashed var(--line);margin-left:.1em;padding:0 .14em;min-width:.8em;line-height:1.15}
+.ed{font-size:clamp(20px,3vw,28px);line-height:1.9;padding:10px 0 14px}.ed button{border:0;background:none;padding:4px 6px;border-radius:6px;border-bottom:2px dashed var(--line);line-height:1.35;min-height:44px}.ed s{color:var(--bad);margin-right:.3em}.ed button:hover:enabled{background:var(--lav)}.ed button:disabled{cursor:default;color:inherit}
+.ty{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}.ty input{flex:1 1 220px;max-width:380px;min-height:54px;border:2px solid var(--p);border-radius:10px;padding:8px 16px;font-size:20px;font-weight:600;background:#fff}
+.rs{display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px 34px;align-items:center}.rs>b{font:800 clamp(54px,9vw,96px)/1 var(--h);color:var(--p)}
+.er{display:grid;gap:10px;margin-top:22px}.er>div{background:var(--badb);border-radius:10px;padding:14px 18px}.er s{color:var(--bad)}.er b{color:var(--ok)}
+
+#tr .chips{margin-top:20px}#bk0{margin-bottom:18px}.list button{min-height:104px}.list .pbx{grid-column:1/-1;height:8px;background:var(--lav2);border-radius:3px;overflow:hidden;margin-top:8px}.list .pbx i{display:block;height:100%;background:var(--p)}
+.show.sm{font-size:clamp(19px,2.6vw,26px);line-height:1.45;text-align:left;font-family:inherit;font-weight:600;justify-content:flex-start}.pk.c2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.pic{max-width:440px;margin:0 auto 20px}
+.pp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:10px 22px}.pp div{display:grid;gap:10px;align-content:start}.pp button{min-height:62px;border:2px solid var(--line);border-radius:10px;background:#fff;padding:8px 14px;text-align:left;font-weight:600;line-height:1.3}.pp button:hover:enabled{border-color:var(--p)}.pp .on{border-color:var(--p);background:var(--lav2)}.pp button:disabled{color:inherit;cursor:default}
+@media (max-width:560px){.pk.c2{grid-template-columns:1fr}.pp{gap:8px 10px}.pp button{padding:8px 10px;font-size:15px}}
+</style>
+<section id="train" hidden><div class="in" id="tr"></div></section>
+<style>
+/* екран тесту НМТ */
+.strip{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
+.strip button{width:44px;height:44px;border:2px solid var(--line);background:#fff;border-radius:6px;font-weight:700;padding:0}.strip button:hover{border-color:var(--p)}.strip .an{background:var(--lav2);border-color:var(--p)}.strip [aria-current=true]{background:var(--p)!important;border-color:var(--p)!important;color:#fff}
+.tm{font:800 24px/1 var(--h);font-variant-numeric:tabular-nums;background:var(--deep);color:#fff;border-radius:8px;padding:11px 16px}.tm.hot{background:var(--bad)}
+.meta{display:flex;flex-wrap:wrap;gap:4px 16px;color:var(--mute);font-size:15px;margin-bottom:12px}.meta b{color:var(--ink)}
+.qq{font-size:clamp(18px,2.1vw,21px);line-height:1.45;font-weight:600;margin-bottom:18px}.qq i{color:var(--dk)}
+.op{display:grid;gap:8px}.op button{display:grid;grid-template-columns:36px minmax(0,1fr);gap:4px 14px;align-items:center;text-align:left;border:2px solid transparent;background:var(--lav);border-radius:8px;padding:10px 14px;min-height:54px;font-size:17px;line-height:1.4}.op button:hover:enabled{border-color:var(--p)}.op button:disabled{cursor:default;color:inherit}.op b{font:800 18px/1 var(--h);text-align:center}.op .sel{border-color:var(--p);background:#fff}.op small{grid-column:2;font-size:15px;line-height:1.45}
+.ans{margin-top:22px}.ans p{font-weight:600;margin-bottom:8px}
+.bl{border-collapse:separate;border-spacing:6px;width:auto;margin-left:-6px}.bl th{background:none;color:var(--ink);text-align:center;padding:0;font:700 17px/1.4 var(--h)}.bl td{padding:0;border:0;vertical-align:middle}.bl td:first-child{font-weight:700}.bl .rn{padding-right:6px;text-align:right;min-width:18px}
+.bx{width:44px;height:44px;border:2px solid var(--ink);background:#fff;border-radius:3px;padding:0;display:grid;place-items:center;font:800 0/1 var(--h)}.bx:hover:enabled{background:var(--lav2)}.bx:disabled{cursor:default}.bx[aria-pressed=true]::before{content:"";width:28px;height:28px;background:linear-gradient(45deg,transparent 45%,currentColor 45% 55%,transparent 55%),linear-gradient(-45deg,transparent 45%,currentColor 45% 55%,transparent 55%)}
+.bx.ok{color:var(--ok)}.bx.no{color:var(--bad)}.bx.ok:not([aria-pressed=true])::before{content:"";width:16px;height:16px;border-radius:50%;border:3px solid var(--ok)}
+.mm{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:20px}.mm div{display:grid;gap:8px;align-content:start}.mm p{background:var(--lav);border-radius:8px;padding:10px 14px;display:grid;grid-template-columns:22px minmax(0,1fr);gap:10px}
+.bt{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:22px 0}.bt div{background:var(--lav);border-radius:10px;padding:16px}.bt b{font:800 28px/1.1 var(--h);display:block}
+.rv{margin-top:34px;padding-top:26px;border-top:2px solid var(--line)}
+@media (max-width:640px){.mm{grid-template-columns:1fr;gap:16px}.rs{grid-template-columns:1fr}.strip button{width:calc((100% - 30px)/6);max-width:52px}.act .btn{flex:1 1 auto}.bt{grid-template-columns:1fr 1fr}.op button{grid-template-columns:24px minmax(0,1fr);padding:10px 12px;gap:4px 10px}.card{padding:16px 14px}}
+@media (max-width:360px){.bx{width:40px;height:44px}.bl{border-spacing:4px}}
+
+.list em:empty{display:none}
+@media (max-width:760px){.strip.lg{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:calc(-1*max(4vw,16px));padding-inline:max(4vw,16px)}.strip.lg button{flex:0 0 44px}}
+</style>
+<section id="test" hidden><div class="in" id="te"></div></section>
+<section id="mistakes" hidden><div class="in" id="mi"></div></section>
+</main>
+<footer style="background:var(--lav);padding:28px 0"><div class="in" style="color:var(--mute);font-size:15px"><p>Тести та помилки зі словника: <a href="https://zno.osvita.ua/ukrmova/tag-leksikologiya_1/">zno.osvita.ua</a> і матеріали курсу. Частину завдань, приклади речень та ілюстрації створено для цього тренажера.</p></div></footer>
+<script>
+/* ===== ДАНІ ===== */
+// помилково, правильно, вид, джерело (z — тести, m — матеріали курсу), пояснення, речення з {помилково|правильно}
+const ERR=[
+["багаточисельні дзвінки", "численні дзвінки", "k", "z", "Слова «багаточисельний» немає: «численний» уже означає «якого багато».", "Після оголошення ми отримали {багаточисельні|численні} дзвінки."],
+["бажаючі", "охочі", "k", "z", "Активних дієприкметників на -ючий літературна мова уникає.", "Запрошуємо всіх {бажаючих|охочих} на майстер-клас."],
+["більша половина", "більше ніж половина", "v", "z", "Половини завжди рівні, більшої чи меншої не буває.", "У конкурсі взяла участь {більша половина|більше ніж половина} класу."],
+["бувший директор", "колишній директор", "k", "z", "«Бувший» — калька з російської.", "На зустріч прийшов {бувший|колишній} директор ліцею."],
+["бумага", "папір", "k", "m", "Росіянізм.", "Для листівок потрібно багато {бумаги|паперу}."],
+["бурхливі овації", "овації", "z", "m", "Овації — це вже бурхливі оплески.", "Зала вибухнула {бурхливими оваціями|оваціями}."],
+["бутилка молока", "пляшка молока", "k", "z", "«Бутилка» — росіянізм.", "Купи, будь ласка, {бутилку|пляшку} молока."],
+["великий мегаполіс", "мегаполіс", "z", "z", "Мегаполіс — це дуже велике місто.", "Токіо — {великий мегаполіс|мегаполіс} із мільйонами мешканців."],
+["виговор з попередженням", "догана з попередженням", "k", "z", "«Виговор» — росіянізм.", "За запізнення працівник отримав {виговор|догану}."],
+["виключатель", "вимикач", "k", "z", "Прилад називаємо від «вимикати».", "{Виключатель|Вимикач} розташовано праворуч від дверей."],
+["виключати світло", "вимикати світло", "n", "z", "Виключають зі складу чогось, а прилади й світло вимикають.", "Виходячи з дому, не забудь {виключити|вимкнути} світло."],
+["виключні здібності", "виняткові здібності", "n", "z", "Особливий, рідкісний — «винятковий».", "Тренерка помітила {виключні|виняткові} здібності дівчинки."],
+["виключення з правил", "виняток із правил", "n", "z", "Відхилення від правила — виняток. Виключення — дія: вилучення зі складу.", "Це слово — {виключення|виняток} із правила."],
+["вільна вакансія", "вакансія", "z", "z", "Вакансія — це вільне робоче місце.", "У бібліотеці з’явилася {вільна вакансія|вакансія}."],
+["вірна відповідь", "правильна відповідь", "n", "z", "Вірний — відданий, незрадливий. Відповідь буває правильною.", "Познач {вірну|правильну} відповідь у бланку."],
+["вклад у науку", "внесок у науку", "n", "z", "Вклад кладуть у банк, а в науку чи культуру роблять внесок.", "Учений зробив вагомий {вклад|внесок} у фізику."],
+["внутрішній інтер’єр", "інтер’єр", "z", "m", "Інтер’єр — це внутрішній вигляд приміщення.", "Дизайнерка оновила {внутрішній інтер’єр|інтер’єр} кав’ярні."],
+["вчасно встигнути", "встигнути", "z", "z", "Встигнути — це вже зробити вчасно.", "Ми маємо {вчасно встигнути|встигнути} на поїзд."],
+["гарні вчинки", "хороші вчинки", "n", "z", "Гарний — про зовнішню красу, вчинки бувають хорошими, добрими.", "Людину прикрашають {гарні|хороші/добрі} вчинки."],
+["гармонічно розвиватися", "гармонійно розвиватися", "n", "z", "Гармонічний стосується музичної гармонії, гармонійний — злагоджений.", "Спорт допомагає дитині {гармонічно|гармонійно} розвиватися."],
+["головний лейтмотив", "лейтмотив", "z", "z", "Лейтмотив — це провідний мотив, головна думка.", "Любов до волі — {головний лейтмотив|лейтмотив} поеми."],
+["громадянський рівень", "громадський рівень", "n", "z", "Громадський — пов’язаний із громадою, громадянський — з громадянином.", "Проєкт обговорили на {громадянському|громадському} рівні."],
+["гречнева каша", "гречана каша", "k", "z", "Прикметник від «гречка» — гречаний.", "На сніданок була {гречнева|гречана} каша."],
+["дані питання", "ці питання", "n", "z", "«Даний» означає «той, якого дали». Указуємо словом «цей».", "{Дане|Це} питання обговорять завтра."],
+["дзеркало заднього вигляду", "дзеркало заднього огляду", "n", "z", "У дзеркалі оглядають дорогу. Вигляд — це зовнішність.", "Перед поворотом глянь у дзеркало заднього {вигляду|огляду}."],
+["дивний парадокс", "парадокс", "z", "z", "Парадокс — це вже щось дивне, суперечливе.", "Учений помітив {дивний парадокс|парадокс} у розрахунках."],
+["дисциплінарність учнів", "дисциплінованість учнів", "n", "z", "Дисциплінованість — риса людини, а дисциплінарний стосується покарань.", "Учителька похвалила клас за {дисциплінарність|дисциплінованість}."],
+["дискусії та суперечки", "дискусії", "z", "z", "Слова мають однакове значення, досить одного.", "Доповідь викликала {дискусії та суперечки|дискусії}."],
+["діловита зустріч", "ділова зустріч", "n", "z", "Діловитий — про вправну людину, діловий — пов’язаний зі справами.", "На {діловиту|ділову} зустріч варто прийти завчасно."],
+["діюче законодавство", "чинне законодавство", "k", "z", "Закон, що має силу, називаємо чинним.", "Договір відповідає {діючому|чинному} законодавству."],
+["дійсне законодавство", "чинне законодавство", "n", "z", "Дійсний — справжній або придатний (квиток). Закони чинні.", "Це суперечить {дійсному|чинному} законодавству."],
+["добитися успіху", "досягти успіху", "v", "z", "Успіху досягають.", "Наполегливі люди {добиваються|досягають} успіху."],
+["дозрівші абрикоси", "дозрілі абрикоси", "k", "z", "Дієприкметників на -вший в українській мові немає.", "У кошику лежали {дозрівші|дозрілі} абрикоси."],
+["долоні рук", "долоні", "z", "m", "Долоні бувають тільки на руках.", "Перед обідом помий {долоні рук|долоні}."],
+["дослід історії краю", "дослідження історії краю", "n", "z", "Дослід — експеримент, дослідження — наукове вивчення.", "У своєму {досліді|дослідженні} історикиня описала побут містян."],
+["друг друга", "одне одного", "v", "z", "Росіянізм. Уживаємо «один одного», «одна одну», «одне одного».", "Оля й Тарас давно знають {друг друга|одне одного}."],
+["дублювати двічі", "дублювати", "z", "m", "Дублювати — це вже подвоювати.", "Не треба {дублювати двічі|дублювати} повідомлення."],
+["жемчужина", "перлина", "k", "z", "Росіянізм.", "Кам’янець-Подільський — {жемчужина|перлина} Поділля."],
+["живописні види", "мальовничі краєвиди", "k", "z", "Калька з російської.", "З вежі відкриваються {живописні види|мальовничі краєвиди}."],
+["завдяки помилці програли", "через помилку програли", "n", "z", "«Завдяки» вживаємо лише з добрим наслідком, із поганим — «через».", "Команда програла {завдяки помилці|через помилку} воротаря."],
+["заказати букет", "замовити букет", "n", "z", "Заказати означає «заборонити». Квіти й страви замовляють.", "Мама просила {заказати|замовити} букет тюльпанів."],
+["заключатися в тому", "полягати в тому", "k", "z", "Калька з російської.", "Складність {заключається|полягає} в тому, що часу мало."],
+["залог", "застава", "k", "z", "Росіянізм.", "Ломбард видає гроші під {залог|заставу}."],
+["замічати помилки", "помічати помилки", "k", "z", "Росіянізм.", "Уважний читач {замічає|помічає} кожну описку."],
+["запальний ентузіазм", "ентузіазм", "z", "z", "Ентузіазм — це вже запал, піднесення.", "Волонтери працювали з {запальним ентузіазмом|ентузіазмом}."],
+["захисний імунітет", "імунітет", "z", "z", "Імунітет — це захист організму.", "Загартовування зміцнює {захисний імунітет|імунітет}."],
+["здавати іспит", "складати іспит", "n", "z", "Здають речі або зміну, а іспити складають.", "У червні випускники {здають|складають} іспити."],
+["здобувати розголосу", "набувати розголосу", "v", "z", "Розголосу, досвіду, поширення набувають, а освіту здобувають.", "Ця історія {здобуває|набуває} розголосу."],
+["змістова доповідь", "змістовна доповідь", "n", "z", "Змістовний — багатий на зміст, змістовий — пов’язаний зі змістом.", "Аспірантка виголосила {змістову|змістовну} доповідь."],
+["знаходитися вдома", "перебувати вдома", "n", "z", "Про людей кажемо «перебувати», про будівлі — «розташований».", "Делегація {знаходилася|перебувала} в місті три дні."],
+["зайняти перше місце", "посісти перше місце", "v", "z", "У змаганнях місце посідають.", "Наша команда {зайняла|посіла} перше місце."],
+["зовнішній фасад", "фасад", "z", "z", "Фасад — це зовнішній бік будівлі.", "Реставратори відновили {зовнішній фасад|фасад} палацу."],
+["зупинка первісних людей", "стоянка первісних людей", "n", "z", "Зупинка — для транспорту, поселення давніх людей — стоянка.", "Археологи знайшли {зупинку|стоянку} первісних людей."],
+["зустрічаються помилки", "трапляються помилки", "n", "z", "Зустрічаються люди, а помилки й питання трапляються.", "У диктанті {зустрічаються|трапляються} однакові помилки."],
+["ігра", "гра", "k", "z", "Росіянізм.", "Ця {ігра|гра} розвиває пам’ять."],
+["калідор", "коридор", "k", "m", "Перекручене слово.", "У шкільному {калідорі|коридорі} висять малюнки."],
+["книжний магазин", "книжковий магазин", "n", "z", "Книжний — властивий писемному стилю, книжковий — для книжок.", "За рогом відкрили {книжний|книжковий} магазин."],
+["комерційна торгівля", "торгівля", "z", "z", "Торгівля — це вже комерційна діяльність.", "У порту пожвавилася {комерційна торгівля|торгівля}."],
+["конструктор міста", "засновник міста", "n", "z", "Конструктор створює машини, а місто має засновника.", "Легенда називає Кия {конструктором|засновником} Києва."],
+["корисливе молоко", "корисне молоко", "n", "m", "Корисливий шукає власної вигоди, корисний дає користь.", "Молоко дуже {корисливе|корисне} для дітей."],
+["користуватися попитом", "мати попит", "v", "z", "Товари мають попит.", "Електронні книжки {користуються великим попитом|мають великий попит}."],
+["креативна творчість", "творчість", "z", "m", "Творчість завжди креативна.", "Учні показали свою {креативну творчість|творчість}."],
+["круглодобово", "цілодобово", "k", "m", "Калька з російської.", "Аптека працює {круглодобово|цілодобово}."],
+["листати сторінки", "гортати сторінки", "k", "z", "Калька з російської.", "Бабуся любить {листати|гортати} старі журнали."],
+["майстерний віртуоз", "віртуоз", "z", "z", "Віртуоз — це вже неперевершений майстер.", "На скрипці грав справжній {майстерний віртуоз|віртуоз}."],
+["мебель", "меблі", "k", "z", "В українській мові є тільки множинний іменник «меблі».", "У салоні багато {сучасної мебелі|сучасних меблів}."],
+["меморіальний пам’ятник", "пам’ятник", "z", "z", "Меморіал — це вже споруда на згадку, пам’ятник.", "На площі відкрили {меморіальний пам’ятник|пам’ятник}."],
+["міроприємство", "захід", "k", "z", "Росіянізм.", "У бібліотеці запланували {цікаве міроприємство|цікавий захід}."],
+["мішати працювати", "заважати працювати", "n", "z", "Мішають тісто або фарбу, а комусь — заважають.", "Гучна музика {мішає|заважає} проводити урок."],
+["міжнародні відношення", "міжнародні відносини", "n", "z", "Між державами — відносини. Відношення — у математиці.", "Вона вивчає міжнародні {відношення|відносини}."],
+["молодий юнак", "юнак", "z", "m", "Юнак — це молодий хлопець.", "До зали зайшов {молодий юнак|юнак}."],
+["моя автобіографія", "автобіографія", "z", "m", "Автобіографія — опис власного життя.", "До заяви додаю {мою автобіографію|автобіографію}."],
+["на наступній неділі", "на наступному тижні", "n", "z", "Неділя — один день, сім днів — тиждень.", "Контрольна буде {на наступній неділі|на наступному тижні}: у середу чи четвер."],
+["на протязі місяця", "протягом місяця", "v", "z", "Протяг — це потік повітря. Про час кажемо «протягом», «упродовж».", "{На протязі|Протягом/Упродовж} місяця йшли дощі."],
+["навчати музиці", "навчати музики", "v", "z", "Навчати (кого? чого?) — родовий відмінок.", "Пані Олена навчає дітей {музиці|музики}."],
+["нажати кнопку", "натиснути кнопку", "k", "z", "Кнопку натискають.", "Щоб викликати ліфт, {нажми|натисни} кнопку."],
+["народний фольклор", "фольклор", "z", "m", "Фольклор — це народна творчість.", "Студенти записували {народний фольклор|фольклор} Полісся."],
+["не дивлячись на дощ", "незважаючи на дощ", "v", "z", "Калька. Правильно: «незважаючи на», «попри».", "{Не дивлячись на|Незважаючи на/Попри} дощ, концерт відбувся."],
+["несподіваний сюрприз", "сюрприз", "z", "z", "Сюрприз — це вже несподіванка.", "Друзі влаштували {несподіваний сюрприз|сюрприз}."],
+["область знань", "галузь знань", "n", "z", "Область — частина країни, а науки поділяють на галузі.", "Біофізика — молода {область|галузь} науки."],
+["обідати в столовій", "обідати в їдальні", "k", "z", "Росіянізм.", "Учні обідають у шкільній {столовій|їдальні}."],
+["одноосібний монолог", "монолог", "z", "z", "Монолог — мовлення однієї особи.", "Актор виголосив {одноосібний монолог|монолог}."],
+["окруженіє", "оточення", "k", "m", "Перекручений росіянізм.", "Боєць вийшов з {окруженія|оточення}."],
+["оливкове масло", "оливкова олія", "n", "z", "Масло роблять із молока, а з рослин — олію.", "Заправ салат {оливковим маслом|оливковою олією}."],
+["опиратися на факти", "спиратися на факти", "n", "z", "Опиратися — чинити опір, а на докази спираються.", "Історик {опирається|спирається} на документи."],
+["освічене перехрестя", "освітлене перехрестя", "n", "z", "Освічена — людина з освітою. Ліхтарі роблять місце освітленим.", "Водій зупинився на добре {освіченому|освітленому} перехресті."],
+["отримати освіту", "здобути освіту", "n", "z", "Отримують листа, а освіту здобувають.", "Марко {отримав|здобув} вищу освіту у Львові."],
+["оточуюче середовище", "навколишнє середовище", "k", "z", "Активний дієприкметник на -ючий. Правильно: навколишнє середовище, довкілля.", "Сміття забруднює {оточуюче|навколишнє} середовище."],
+["оточуючі", "оточення", "k", "z", "Ненормативне слово. Правильно: оточення, люди довкола.", "Зважай на думку {оточуючих|оточення}."],
+["пам’ятний сувенір", "сувенір", "z", "z", "Сувенір — це подарунок на пам’ять.", "З Карпат ми привезли {пам’ятний сувенір|сувенір}."],
+["пеплом", "попелом", "k", "z", "Росіянізм.", "Не варто посипати голову {пеплом|попелом} через одну двійку."],
+["перевернути сторінку", "перегорнути сторінку", "n", "z", "Перевертають догори дном, а сторінки перегортають.", "{Переверни|Перегорни} сторінку й читай далі."],
+["перевести текст", "перекласти текст", "n", "z", "Переводять через дорогу, а тексти перекладають.", "Допоможи {перевести|перекласти} лист англійською."],
+["передовий авангард", "авангард", "z", "z", "Авангард — це ті, хто попереду.", "Молоді вчені — {передовий авангард|авангард} науки."],
+["переважна прерогатива", "прерогатива", "z", "z", "Прерогатива — це вже переважне, виняткове право.", "Ухвалення законів — {переважна прерогатива|прерогатива} парламенту."],
+["перша прем’єра", "прем’єра", "z", "m", "Прем’єра — це перша вистава або показ.", "У театрі відбулася {перша прем’єра|прем’єра} мюзиклу."],
+["перший дебют", "дебют", "z", "z", "Дебют — це перший виступ.", "Роль Мавки стала її {першим дебютом|дебютом}."],
+["під відкритим небом", "просто неба", "v", "z", "Калька з російської.", "Концерт відбувся {під відкритим небом|просто неба}."],
+["підіймати питання", "порушувати питання", "v", "z", "Питання порушують.", "На зборах {підняли|порушили} важливе питання."],
+["підійматися вгору", "підійматися", "z", "m", "Підійматися можна лише вгору.", "Туристи довго {підіймалися вгору|підіймалися} схилом."],
+["підсумковий результат", "результат", "z", "m", "Результат — це вже підсумок.", "{Підсумковий результат|Результат} нас потішив."],
+["по праву вважають", "справедливо вважають", "v", "z", "Калька. Правильно: справедливо, заслужено.", "Його {по праву|справедливо/заслужено} вважають найкращим."],
+["повиключати прилади", "повимикати прилади", "n", "z", "Від «вимикати» — повимикати.", "{Повиключайте|Повимикайте} електроприлади перед виходом."],
+["повстали проблеми", "постали проблеми", "n", "z", "Повстають проти ворога, а питання й проблеми постають.", "Перед містом {повстали|постали} нові проблеми."],
+["погляди співпадають", "погляди збігаються", "k", "z", "Калька з російської.", "Наші думки {співпадають|збігаються}."],
+["посторонні люди", "сторонні люди", "k", "z", "Росіянізм.", "{Посторонніх|Сторонніх} осіб просимо не заходити."],
+["початкуючі поети", "поети-початківці", "k", "z", "Дієприкметник на -ючий замінюємо іменником «початківець».", "На конкурс надіслали вірші {початкуючі поети|поети-початківці}."],
+["прейскурант цін", "прейскурант", "z", "m", "Прейскурант — це довідник цін.", "Ознайомтеся з {прейскурантом цін|прейскурантом}."],
+["приїхав два роки назад", "приїхав два роки тому", "v", "z", "Назад — напрямок руху. Про час кажемо «тому».", "Вони переїхали сюди вісім років {назад|тому}."],
+["приймати участь", "брати участь", "v", "z", "Калька з російської.", "Наш клас {приймає|бере} участь у флешмобі."],
+["прийняти до уваги", "взяти до уваги", "v", "z", "Калька з російської.", "{Прийміть|Візьміть} до уваги зміни в розкладі."],
+["прийняти міри", "вжити заходів", "v", "m", "Калька з російської.", "Рятувальники {прийняли міри|вжили заходів} безпеки."],
+["присутні словники", "наявні словники", "n", "z", "Присутні люди, а речі наявні.", "У кабінеті {присутні|наявні/є} словники для всіх учнів."],
+["промисловий легіон", "військовий легіон", "n", "z", "Легіон — військова частина або почесна назва, з промисловістю не поєднується.", "Ветеран служив у {промисловому|військовому/іноземному} легіоні."],
+["промовляти поглядами", "обмінюватися поглядами", "n", "z", "Промовляють словами.", "Друзі мовчки {промовляли|обмінювалися} поглядами."],
+["примовляти зі сцени", "промовляти зі сцени", "n", "z", "Примовляти — приказувати, промовляти — виголошувати.", "Ведучий урочисто {примовляв|промовляв} зі сцени."],
+["відмовляти залишитися", "вмовляти залишитися", "n", "z", "Відмовляти — радити не робити, вмовляти — просити зробити.", "Гості збиралися йти, а господиня {відмовляла|вмовляла} їх залишитися."],
+["намовляти не їхати", "відмовляти їхати", "n", "z", "Намовляти — підбивати на щось, відмовляти — застерігати від дії.", "Мати боялася дороги й {намовляла|відмовляла} сина від поїздки."],
+["професіональна орієнтація", "професійна орієнтація", "n", "z", "Професійний — пов’язаний із професією, професіональний — фаховий, не аматорський.", "У школі пройшов день {професіональної|професійної} орієнтації."],
+["прошлий рік", "минулий рік", "k", "z", "Росіянізм.", "{Прошлого|Минулого} року фестиваль скасували."],
+["рахую, що це так", "вважаю, що це так", "n", "z", "Рахують гроші, а думку мають — вважають.", "Я {рахую|вважаю}, що нам варто поспішити."],
+["реабілітація провела зустріч", "реабілітологи провели зустріч", "n", "z", "Реабілітація — процес, а фахівець — реабілітолог.", "Пацієнта консультувала група {реабілітації|реабілітологів}, досвідчених лікарів."],
+["регістрація", "реєстрація", "k", "z", "Правильно: реєстрація, реєстратура.", "Триває {регістрація|реєстрація} на НМТ."],
+["рішити завдання", "виконати завдання", "k", "z", "Завдання виконують або розв’язують.", "Учні {рішили|виконали/розв’язали} всі завдання."],
+["робити роботу", "виконувати роботу", "z", "m", "Спільнокореневі слова поруч — тавтологія.", "Він сумлінно {робить роботу|виконує роботу}."],
+["розкрити альбом", "розгорнути альбом", "n", "z", "Книжку, альбом, зошит розгортають.", "{Розкрий|Розгорни} альбом і знайди наше фото."],
+["розповсюдження інформації", "поширення інформації", "n", "z", "Розповсюджують газети чи квитки, а чутки й ідеї поширюються.", "{Розповсюдження|Поширення} неправдивих чуток шкодить усім."],
+["салфетка", "серветка", "k", "z", "Росіянізм.", "Подай, будь ласка, паперову {салфетку|серветку}."],
+["сервісне обслуговування", "обслуговування", "z", "z", "Сервіс — це і є обслуговування.", "Автомобіль потребує {сервісного обслуговування|обслуговування}."],
+["відмінити рішення", "скасувати рішення", "n", "z", "Рішення, наказ скасовують.", "Апеляційний суд {відмінив|скасував} рішення."],
+["слідуюча зупинка", "наступна зупинка", "k", "z", "Росіянізм.", "{Слідуюча|Наступна} зупинка — «Університет»."],
+["смачне блюдо", "смачна страва", "n", "z", "Блюдо — велика тарілка, а їжа — страва.", "Борщ — {улюблене блюдо|улюблена страва} нашої родини."],
+["смотрова площадка", "оглядовий майданчик", "k", "z", "Росіянізм.", "З {смотрової площадки|оглядового майданчика} видно все місто."],
+["спільна співпраця", "співпраця", "z", "m", "Співпраця — це спільна робота.", "Дякуємо за {спільну співпрацю|співпрацю}."],
+["спричинити до наслідків", "спричинити наслідки", "v", "z", "Спричинити (що?) — без прийменника. Або «призвести до наслідків».", "Посуха може {спричинити до тяжких наслідків|спричинити тяжкі наслідки}."],
+["спускатися вниз", "спускатися", "z", "m", "Спускатися можна лише вниз.", "Обережно {спускайтеся вниз|спускайтеся} сходами."],
+["співставити факти", "зіставити факти", "k", "z", "Правильно: зіставити, порівняти.", "Слідча {співставила|зіставила/порівняла} всі факти."],
+["відноситися з повагою", "ставитися з повагою", "n", "z", "До людей ставляться. Відноситися — належати до групи.", "{Відносься|Стався} до старших із повагою."],
+["відношення до людей", "ставлення до людей", "n", "z", "Почуття до когось — ставлення, стосунки.", "Її {відношення|ставлення} до учнів завжди доброзичливе."],
+["справка", "довідка", "k", "z", "Росіянізм.", "Для басейну потрібна медична {справка|довідка}."],
+["тактичніше поводитися", "тактовніше поводитися", "n", "z", "Тактовний — чемний, тактичний — пов’язаний із тактикою.", "Будь {тактичнішим|тактовнішим} у розмові зі старшими."],
+["удачна спроба", "вдала спроба", "k", "z", "Росіянізм. Правильно: вдалий, успішний.", "Перша спроба була {удачною|вдалою/успішною}."],
+["у жодному випадку", "у жодному разі", "v", "z", "Калька з російської.", "{У жодному випадку|У жодному разі} не торкайся дроту."],
+["у травні місяці", "у травні", "z", "z", "Травень — це назва місяця.", "Каштани цвітуть {у травні місяці|у травні}."],
+["уязвиме місце", "уразливе місце", "k", "z", "Росіянізм.", "Наголоси — моє {уязвиме|уразливе} місце."],
+["усердна робота", "старанна робота", "k", "z", "Росіянізм.", "Нагородили за {усердну|старанну} роботу."],
+["учбовий заклад", "навчальний заклад", "k", "z", "Калька з російської.", "Це найстаріший {учбовий|навчальний} заклад міста."],
+["уют", "затишок", "k", "z", "Росіянізм.", "Свічки створюють {уют|затишок}."],
+["хвилина часу", "хвилина", "z", "z", "Хвилина — це одиниця часу.", "Приділіть мені одну {хвилину часу|хвилину}."],
+["хватить сперечатися", "годі сперечатися", "k", "z", "Росіянізм. Правильно: годі, досить.", "{Хватить|Годі/Досить} сперечатися, час діяти."],
+["хлопнути дверима", "грюкнути дверима", "k", "z", "Росіянізм.", "Не {хлопай|грюкай} дверима."],
+["хронометраж часу", "хронометраж", "z", "z", "Хронометраж — це вимірювання часу.", "Режисер стежив за {хронометражем часу|хронометражем}."],
+["часова хронологія", "хронологія", "z", "z", "Хронологія — послідовність подій у часі.", "Автор порушив {часову хронологію|хронологію} подій."],
+["ціленаправлено", "цілеспрямовано", "k", "z", "Калька з російської.", "Вона {ціленаправлено|цілеспрямовано} йшла до мети."],
+["чисельна група", "численна група", "n", "z", "Чисельний — виражений числом, численний — великий за кількістю.", "До музею приїхала {чисельна|численна} група туристів."],
+["шкідлива навичка", "шкідлива звичка", "n", "z", "Навичка — уміння, набуте вправами. Шкідливою буває звичка.", "Гризти нігті — шкідлива {навичка|звичка}."],
+["являтися прикладом", "бути прикладом", "n", "z", "Являються уві сні. У реченні ставимо «є» або тире.", "Ця книжка {являється|є} надійним джерелом."],
+["відкрити вікно", "відчинити вікно", "n", "z", "Вікна й двері відчиняють.", "Тут душно, {відкрий|відчини} вікно."],
+["відчинити засідання", "відкрити засідання", "n", "z", "Відчиняють двері, а збори, виставку, засідання відкривають.", "Голова {відчинив|відкрив} засідання о десятій."],
+["CD-диск", "компакт-диск", "z", "z", "У скороченні CD (compact disc) уже є слово «диск».", "На полиці лежав старий {CD-диск|компакт-диск}."],
+["GPS-система", "GPS", "z", "z", "Літера S означає system — «система».", "Маршрут проклала {GPS-система|GPS}."],
+["VIP-персона", "VIP", "z", "z", "Літера P означає person — «особа».", "Для {VIP-персон|VIP} відкрили окрему залу."],
+["ЗМІ та мас-медіа", "ЗМІ", "z", "z", "Мас-медіа і засоби масової інформації — те саме.", "Новину підхопили {засоби масової інформації та мас-медіа|засоби масової інформації}."]];
+/* пароніми: слово, значення, слово, значення, речення з {правильно|хибно} */
+const PAR=[
+['громадський','пов’язаний із громадою, суспільством','громадянський','пов’язаний із громадянином, його правами','Я часто користуюся {громадським|громадянським} транспортом.'],
+['громадянський','пов’язаний із громадянином, його правами','громадський','пов’язаний із громадою, суспільством','Вивчати рідну мову — наш {громадянський|громадський} обов’язок.'],
+['музичний','який стосується музики як мистецтва','музикальний','обдарований слухом; мелодійний','Маринка відвідує {музичну|музикальну} школу.'],
+['музикальний','обдарований слухом; мелодійний','музичний','який стосується музики як мистецтва','Уся родина дуже {музикальна|музична}: співають навіть малюки.'],
+['адреса','місце проживання, напис на конверті','адрес','урочисте письмове вітання','Надішли лист на мою електронну {адресу|адрес}.'],
+['адрес','урочисте письмове вітання','адреса','місце проживання, напис на конверті','Ювіляру вручили вітальний {адрес|адресу}.'],
+['виборчий','пов’язаний із виборами','виборний','обраний голосуванням','{Виборча|Виборна} дільниця відчиняється о восьмій.'],
+['виборний','обраний голосуванням','виборчий','пов’язаний із виборами','Гетьман — {виборна|виборча} посада, її здобували на раді.'],
+['корисний','який дає користь','корисливий','який шукає власної вигоди','Прогулянки дуже {корисні|корисливі} для здоров’я.'],
+['корисливий','який шукає власної вигоди','корисний','який дає користь','{Корисливий|Корисний} родич допомагав лише заради спадку.'],
+['ефект','враження, результат','афект','стан сильного нервового збудження','Декорації справили неабиякий {ефект|афект} на глядачів.'],
+['екскурсія','поїздка, похід для огляду','екскурс','відступ від теми в розповіді','Група вирушила на {екскурсію|екскурс} центром Тернополя.'],
+['кампанія','сукупність заходів для певної мети','компанія','товариство; підприємство','Передвиборча {кампанія|компанія} була в розпалі.'],
+['профі','фахівець','профан','людина, необізнана в чомусь','Це майстер найвищого класу, справжній {профі|профан}.'],
+['свідоцтво','документ про певний факт','свідчення','розповідь свідка','Замість паспорта можна подати {свідоцтво|свідчення} про народження.'],
+['посвідчення','документ, що засвідчує особу','освідчення','признання в коханні','На вході чергові перевіряють {посвідчення|освідчення} особи.'],
+['свідчення','розповідь свідка','свідоцтво','документ про певний факт','Лейтенант занотував {свідчення|свідоцтво} очевидця події.'],
+['освідчення','признання в коханні','посвідчення','документ, що засвідчує особу','Це було натхненне й поетичне {освідчення|посвідчення} в коханні.'],
+['абонемент','документ на право користування','абонент','особа, що користується послугою','Подруга купила {абонемент|абонента} до басейну.'],
+['дипломант','відзначений дипломом учасник','дипломат','представник держави за кордоном','Серед {дипломантів|дипломатів} конкурсу піаністів — наш земляк.'],
+['тактовний','чемний, із відчуттям міри','тактичний','пов’язаний із тактикою','{Тактовна|Тактична} людина не розпитує про чужі борги.'],
+['змістовний','багатий на зміст','змістовий','пов’язаний зі змістом','Дякуємо за {змістовну|змістову} доповідь.'],
+['численний','великий за кількістю','чисельний','виражений числом','{Численні|Чисельні} гості заповнили подвір’я.'],
+['поширювати','робити відомим багатьом','розповсюджувати','продавати, роздавати (газети, квитки)','Не {поширюйте|розповсюджуйте} чуток.'],
+['інформаційний','пов’язаний з інформацією','інформативний','насичений інформацією','Він вивчає {інформаційні|інформативні} технології.'],
+['дружний','згуртований, приязний','дружній','властивий другові','Ми — {дружний|дружній} клас, усе робимо разом.'],
+['адресат','той, кому надсилають','адресант','той, хто надсилає','Лист повернувся, бо {адресат|адресант} змінив місце проживання.'],
+['талан','щаслива доля','талант','видатні здібності','«Не маю {талану|таланту}, — зітхала вдова, — самі злидні».'],
+['сердешний','бідолашний, нещасний','сердечний','щирий; пов’язаний із серцем','Змок, {сердешний|сердечний}, до нитки, поки дійшов.'],
+['шляхетний','благородний','шляхетський','який належав шляхті','Повернути знахідку — {шляхетний|шляхетський} учинок.'],
+['земляний','зроблений із землі','земельний','пов’язаний із землеволодінням','Козаки насипали високий {земляний|земельний} вал.'],
+['особистий','власний, приватний','особовий','пов’язаний з особою (граматика, склад)','Не читай чужий {особистий|особовий} щоденник.']];
+/* іншомовне слово, відповідник */
+const FOR='критерій:мірило;фіаско:провал;фактор:чинник;рецепт:припис;абсолютний:цілковитий;автентичний:справжній;автономний:самостійний;аналогічний:схожий;абориген:туземець;агресор:загарбник;асистент:помічник;адвокат:захисник;превентивний:запобіжний;тотальний:всеосяжний;фіктивний:підроблений;кардинальний:істотний;лозунг:гасло;сфера:царина;диференціація:розчленування;раритетний:рідкісний;регенерація:відновлення;модерний:сучасний;тактильний:дотиковий;ремарка:примітка;домінувати:панувати;превалювати:переважати;лаконізм:стислість;латентний:прихований;евфонія:милозвучність;імпресія:враження;легальний:законний;опозиція:протидія;епатувати:вражати;елемент:складник;паритет:рівноправність;делікатний:ніжний;потенціал:можливість;маклер:посередник;регрес:занепад;прогрес:поступ;тираж:наклад;горизонт:обрій'.split(';').map(x=>x.split(':'));
+/* пари слів: 0 синоніми, 1 антоніми, 2 омоніми, 3 пароніми */
+const RELN=['Синоніми','Антоніми','Омоніми','Пароніми'];
+const RELH=['Синоніми: різні слова з однаковим або близьким значенням.','Антоніми: слова з протилежним значенням.','Омоніми: звучать або пишуться однаково, а значення різне.','Пароніми: схожі за звучанням, але різні слова.'];
+const REL='красивий|гарний|0|Обидва — про вроду.;карта|мапа|0|Обидва називають зображення місцевості.;занепад|регрес|0|Обидва — про рух назад.;жвавий|прудкий|0|Обидва — про швидкого.;збагнути|зрозуміти|0|Обидва означають «осягнути розумом».;бентежити|хвилювати|0|Обидва — про неспокій.;обійстя|садиба|0|Обидва — двір із хатою.;головний|чільний|0|Обидва — найважливіший.;заяложений|забруднений|0|Обидва — нечистий.;ремствувати|нарікати|0|Обидва — висловлювати невдоволення.;буремний|бурхливий|0|Обидва — неспокійний.;любов|ненависть|1|Протилежні почуття.;говорити|мовчати|1|Протилежні дії.;різниця|тотожність|1|Несхожість і цілковита схожість.;деградувати|відроджуватися|1|Занепадати й відновлюватися.;альтруїстичний|корисливий|1|Безкорисливий і той, що шукає вигоди.;щедрий|скупий|1|Протилежні риси.;марнувати|заощаджувати|1|Витрачати даремно й берегти.;експорт|імпорт|1|Вивезення і ввезення.;егоїзм|альтруїзм|1|Себелюбство й турбота про інших.;бал (оцінка)|бал (танці)|2|Однакове звучання, спільного значення немає.;мати (ненька)|мати (володіти)|2|Іменник і дієслово збігаються звучанням.;коса (дівоча)|коса (інструмент)|2|Різні предмети з однаковою назвою.;кран (водопровідний)|кран (будівельний)|2|Різні пристрої з однаковою назвою.;ключ (від дверей)|ключ (джерело)|2|Різні предмети з однаковою назвою.;атлас (карти)|атлас (тканина)|2|Омографи: однаковий напис, різний наголос.;сонце|сон це|2|Омофони: звучать однаково, пишуться по-різному.;адреса|адрес|3|Місце проживання і письмове вітання.;ефект|афект|3|Враження і стан збудження.;громадський|громадянський|3|Від «громада» і від «громадянин».;кампанія|компанія|3|Сукупність заходів і товариство.;талан|талант|3|Доля і здібності.;абонент|абонемент|3|Особа і документ.'.split(';').map(x=>x.split('|'));
+/* групи слів */
+const GRN={i:'Історизм',a:'Архаїзм',n:'Неологізм',d:'Діалектизм',g:'Жаргонізм',p:'Професіоналізм'};
+const GRH={i:'Історизм: зник сам предмет, тому слово вийшло з ужитку.',a:'Архаїзм: предмет є, але назву замінило сучасне слово.',n:'Неологізм: нове слово, ще не звичне для всіх.',d:'Діалектизм: відоме лише в певній місцевості.',g:'Жаргонізм: слово певної групи, наприклад молоді.',p:'Професіоналізм: розмовне слово людей одного фаху.'};
+const GR='жупан|i|старовинний верхній одяг;війт|i|голова громади чи міста;мушкет|i|давня рушниця;кольчуга|i|обладунок із металевих кілець;соха|i|давнє знаряддя для оранки;кріпак|i|селянин, залежний від пана;зигзиця|a|зозуля;лицедій|a|актор;зріти|a|бачити;ректи|a|говорити;перст|a|палець;дзиґар|a|годинник;толмач|a|перекладач;рерайтер|n|той, хто переписує тексти іншими словами;хедхантер|n|фахівець, що шукає працівників;кіберпрофайлер|n|дослідник поведінки людей у мережі;блогер|n|той, хто веде блог;легінь|d|хлопець (захід України);кичера|d|гора (Карпати);ґринджоли|d|сани;крисаня|d|капелюх (захід);бусел|d|лелека (північ);когут|d|півень (захід);пательня|d|сковорода (захід);шпора|g|шпаргалка;зашквар|g|ганьба;агритися|g|злитися;клава|p|клавіатура (у комп’ютерників);вінт|p|жорсткий диск (у комп’ютерників);мама|p|материнська плата (у комп’ютерників)'.split(';').map(x=>x.split('|'));
+
+/* ===== ТЕСТИ ===== */
+const L='АБВГД',BANK=[],cn={};
+const nid=t=>t+(cn[t]=(cn[t]||0)+1);
+// варіант без «::» пояснюється за словником помилок
+const auto=o=>{const e=ERR.find(e=>o.includes(e[0])||o===e[0]);return e?`Помилка. Правильно: ${e[1]}. ${e[4]}`:'Помилки немає.'};
+const T=(t,s,q,a,r,o)=>BANK.push({id:nid(t),t,s,q,a:L.indexOf(a),r,o:o.map(x=>x.includes('::')?x.split('::'):[x,auto(x)])});
+const M=(t,s,q,k,l,v,r)=>{l=l.split(';').map(x=>x.split('::'));v=v.split(';');const z=[0,1,2,3,4].find(i=>!k.includes(L[i]));BANK.push({id:nid('m'+t),t,s,q,m:1,r,l:l.map((x,i)=>[x[0],k[i],`<b>${x[0]}</b> — ${v[L.indexOf(k[i])]}.${x[1]?' '+x[1]:''}`]),v,d:`Зайвий варіант ${L[z]}: «${v[z]}».`})};
+const Re='Перевір кожне сполучення: чи немає зайвого слова, чи це слово має потрібне значення, чи існує воно в літературній мові.';
+const NO='Лексичної помилки НЕМАЄ в рядку',YES='Лексичну помилку допущено в рядку',BAD='Помилково вжито слово в рядку';
+T('e','z',NO,'В',Re,['листати сторінки улюбленої книги::Помилка. Правильно: гортати сторінки.','зранку забули відкрити вікно','дивовижна пам’ятка природи','відноситися з повагою до друзів']);
+T('e','z',YES,'Б',Re,['о сьомій годині ранку','на наступній неділі','властивий учневі','прийшов у справах']);
+T('e','z',YES,'В',Re,['залучили до участі','набули цікавого досвіду','програли завдяки голкіперу::Помилка. «Завдяки» — лише про добре. Правильно: через голкіпера.','зробили похапцем']);
+T('e','z',YES,'А',Re,['виключні здібності','поверхове уявлення','громадська думка','виконавча влада']);
+T('e','z',YES,'А',Re,['являється прикладом::Помилка. Правильно: є прикладом.','скасувати конференцію','непридатний до вжитку','зважати на правила']);
+T('e','z',BAD,'А',Re,['ювілейні міроприємства::Помилка. Правильно: ювілейні заходи.','громадянське суспільство','парламентська республіка','непримиренні опоненти','прикордонна територія']);
+T('e','z','Лексично неправильне слово наведено в рядку','Г','Заказати означає «заборонити», а не «зробити замовлення».',['розв’язувати задачу','уникнути небезпеки','надіслати листа','заказати квитки::Помилка. Правильно: замовити квитки.','перекладати текст']);
+T('e','z',YES,'Б',Re,['автобус на замовлення','бувший директор','вимкнути електрику','образив мимоволі']);
+T('e','z','Лексично НЕПРАВИЛЬНЕ словосполучення утворено з іменником <i>навичка</i>','Б','Навичка — уміння, набуте вправами.',['рухова навичка','шкідлива навичка','практична навичка','граматична навичка','життєва навичка']);
+T('e','z','Лексично НЕПРАВИЛЬНЕ словосполучення утворено з іменником <i>легіон</i>','Г','Легіон — велика військова частина або почесна назва нагороди.',['іноземний легіон','Почесний легіон','військовий легіон','промисловий легіон','жіночий легіон']);
+T('e','a',YES,'Г',Re,['старовинна фортеця::Помилки немає.','історична будівля::Помилки немає.','музейний експонат::Помилки немає.','меморіальний пам’ятник']);
+T('e','a',YES,'Г',Re,['висловити думку','дійти згоди','поставити запитання','прийняти участь в обговоренні::Помилка. Правильно: взяти участь.']);
+T('e','z',BAD,'Б',Re,['брати участь','здавати іспит','додати води','здобути освіту']);
+T('e','z',NO,'В',Re,['багаточисельні дзвінки','рішити завдання','наступного разу','погляди співпадають']);
+T('e','z',YES,'Г',Re,['довгожитель','покровитель','визволитель','виключатель']);
+T('e','z',YES,'В','Освітлювальний — для світла, освітній — для навчання, освічений — з освітою, освітлений — залитий світлом.',['освітлювальний прилад','освітній заклад','освічене перехрестя','освітянська спільнота']);
+T('e','z',YES,'А',Re,['діюче законодавство','цікава пропозиція','підсумкове заняття','курячий бульйон','запорука успіху']);
+T('e','z',NO,'В',Re,['перший дебют','головний лейтмотив','ефективний метод','дивний парадокс']);
+T('e','z',YES,'А',Re,['виговор з попередженням','запровадження виборності','оголошення подяки','посвідка на проживання']);
+T('e','z',YES,'В',Re,['обсяг продажу','об’єм басейну','змістова доповідь','програмовий матеріал']);
+T('e','z',NO,'Д',Re,['переважна прерогатива','головний лейтмотив','дивний парадокс','захисний імунітет','приваблива вакансія']);
+T('e','z','Редагування потребує словосполучення','Б',Re,['відхилити пропозицію','давно знати друг друга','завзято співпрацювати','довгострокове планування','віддячити за допомогу']);
+T('e','z',YES,'В',Re,['переказати кошти','чинне законодавство','співставити факти','завдати збитків']);
+T('e','z',NO,'Г',Re,['бутилка молока','оливкове масло','обідати в столовій','вареники з м’ясом']);
+T('e','z',NO,'А','Земляний — із землі, земельний — про володіння, земний — про планету, землистий — кольором як земля.',['землистий колір::Правильно: сіруватий, як земля.','земляний фонд::Помилка. Правильно: земельний фонд.','земельний уклін::Помилка. Правильно: земний уклін.','земний горіх::Помилка. Правильно: земляний горіх.']);
+T('e','z',YES,'В',Re,['надіслане резюме','важливий факт','перший дебют','цікава прем’єра']);
+T('e','z',NO,'А',Re,['цікавий парадокс','великий мегаполіс','одноосібний монолог','запальний ентузіазм']);
+T('e','z',NO,'Г','Розшифруй скорочення: останнє слово часто вже є в ньому.',['GPS-система','CD-диск','VIP-персона','IT-компанія::Правильно: IT — інформаційні технології, слова «компанія» там немає.']);
+T('e','z',YES,'В',Re,['вільний вибір','вільний графік','вільна вакансія','вільна смуга']);
+T('e','z',NO,'Б',Re,['піднімати питання::Помилка. Правильно: порушувати питання.','підбивати підсумки','учбовий заклад','слідуюча зупинка']);
+T('e','z',NO,'Г',Re,['дійсне законодавство','оточуюче середовище','являється захисником::Помилка. Правильно: є захисником.','надіслати на адресу']);
+T('e','z',YES,'В','Очі розплющують, двері відчиняють, захід відкривають, альбом розгортають.',['розплющити очі','відкрити захід','розкрити альбом','відчинити двері']);
+T('e','z',NO,'Г',Re,['приймати участь','користуватися великим попитом::Помилка. Правильно: мати великий попит.','відмінити рішення суду','придбати квиток у філармонію']);
+T('e','z','Редагування НЕ потребує словосполучення','А',Re,['ходяча енциклопедія::Правильно: усталений образний вислів про обізнану людину.','дозрівші абрикоси','бувший менеджер::Помилка. Правильно: колишній менеджер.','початкуючі поети']);
+T('e','z',YES,'В',Re,['досвідчений працівник','дипломований спеціаліст','майстерний віртуоз','талановитий художник']);
+T('e','z',NO,'В',Re,['уязвиме місце','зовнішній фасад','присадибна ділянка','часова хронологія']);
+T('e','z',YES,'Б',Re,['світло протитуманних фар','дзеркало заднього вигляду','всесезонний омивач скла','якісне моторне мастило']);
+T('e','z',YES,'А','Відчиняють двері, відкривають збори, відмикають замок, розгортають книжку, розплющують очі.',['відчинити засідання','відімкнути замок','розгорнути довідник','розплющити очі']);
+T('e','z',NO,'Г',Re,['вчасно встигнути','хвилина часу','у травні місяці','заповітна мрія']);
+T('e','d','Лексичної помилки НЕМАЄ в словосполученні','Б',Re,['дивний парадокс','ефективний метод','комерційна торгівля','сервісне обслуговування']);
+T('e','z',YES,'В',Re,['підбити підсумки','ухвалити рішення','співставити факти','здійснити перевірку']);
+T('e','z',YES,'Г',Re,['здійснити перевірку','ухвалити рішення','підбити підсумки','навчати музиці']);
+M('e','a','Увідповідніть словосполучення з видом лексичної помилки.','БГАВ','молодий юнак::Юнак і є молодий.;письменник написав::Спільнокореневі слова поруч.;корисливе молоко::Треба: корисне.;цікаве міроприємство::Треба: захід.','слово вжито в невластивому значенні;плеоназм;ненормативне слово (росіянізм);тавтологія;помилки немає','Плеоназм — зайве слово з тим самим змістом, тавтологія — повтор спільнокореневих слів.');
+M('e','a','Увідповідніть помилковий вислів із правильним дієсловом.','ВАДБ','відкрити вікно;розкрити зошит;здавати іспит;підіймати питання','розгорнути;порушувати;відчинити;відкрити;складати','В українській мові для кожного предмета є своє дієслово.');
+/* речення з помилками складаються зі словника */
+const sent=(w,ok)=>{const e=ERR.find(x=>x[0]===w);if(!e)throw w;const g=e[5].match(/\{([^|]+)\|([^}]+)\}/);return [e[5].replace(g[0],ok?g[2].split('/')[0]:g[1]),ok?'Помилки немає: '+e[1]+'.':`Помилка: «${g[1]}». Правильно: ${g[2].split('/').join(' або ')}. ${e[4]}`]};
+[['перевести текст','погляди співпадають','приймати участь','на протязі місяця'],['салфетка','удачна спроба','тактичніше поводитися','гортати'],['не дивлячись на дощ','приїхав два роки назад','шкідлива навичка','відношення до людей'],['міжнародні відношення','рахую, що це так','посторонні люди','зайняти перше місце'],['під відкритим небом','жемчужина','смотрова площадка','перевернути сторінку'],['професіональна орієнтація','більша половина','заключатися в тому','справка'],['ігра','нажати кнопку','бажаючі','прийняти до уваги'],['повстали проблеми','виключення з правил','вклад у науку','оточуючі'],['громадянський рівень','регістрація','область знань','уют'],['хлопнути дверима','ціленаправлено','усердна робота','залог']].forEach((g,i)=>{const k=[1,3,0,2][i%4];if(g[3]==='гортати')g[3]='листати сторінки';BANK.push({id:nid('e'),t:'e',s:'a',q:'Лексичної помилки НЕМАЄ в реченні',a:k,r:Re,o:g.map((w,j)=>sent(w,j===k))})});
+
+const Rs='Постав обидва слова в одне речення. Зміст не змінився — синоніми, змінився на протилежний — антоніми.';
+T('s','z','Антоніми подано в рядку','В',Rs,['постійний — сталий::Синоніми: незмінний.','приємний — милий::Синоніми.','різниця — тотожність::Антоніми: несхожість — цілковита схожість.','провісник — предтеча::Синоніми.']);
+T('s','z','Синонімами НЕ є слова в рядку','А',Rs,['карта, масштаб::Масштаб — відношення розмірів на карті. Синонім до «карта» — мапа.','занепад, регрес::Синоніми.','поступ, прогрес::Синоніми.','тираж, наклад::Синоніми.']);
+T('s','z','Синонімом до слова <i>збагнути</i> є','В',Rs,['зібгати::Зім’яти, зігнути.','порозбагатіти::Стати багатим.','зрозуміти::Обидва означають «осягнути розумом».','розгубитися::Втратити самовладання.']);
+T('s','z','Синоніми подано в рядку','Б',Rs,['зустрічати — проводжати::Антоніми.','жвавий — прудкий::Обидва — швидкий, рухливий.','привозити — привезений::Спільнокореневі слова.','кран — кран::Омоніми.']);
+T('s','z','Синонімом до слова <i>головний</i> є','Б',Rs,['останній::Той, що в кінці.','чільний::Найважливіший, провідний.','завзятий::Наполегливий, гарячий у справі.','другорядний::Антонім.']);
+T('s','z','Антонімами є слова в рядку','В',Rs,['серйозний — стриманий::Близькі, не протилежні.','делікатний — приємний::Не протилежні.','деградувати — відроджуватися::Занепадати — відновлюватися.','акліматизований — пристосований::Синоніми.','асиміляція — уподібнення::Синоніми.']);
+T('s','z','Синонімом до слова <i>заяложений</i> є','В',Rs,['закладений::Покладений у щось.','закинутий::Занедбаний.','забруднений::Заяложити — засмальцювати, забруднити.','загальноприйнятий::Звичний для всіх.']);
+T('s','z','Синонімами є всі слова в рядку','Г',Rs,['говіркий, веселий, радісний::Говіркий — балакучий, решта про настрій.','карати, мучити, тримати::«Тримати» має інше значення.','деінде, подекуди, зблизька::Зблизька — з малої відстані.','артист, лицедій, актор::Усі називають людину, яка грає на сцені.']);
+T('s','d','Синонімом до слова <i>буремний</i> є','Д',Rs,['ганебний::Який заслуговує осуду.','коричневий::Назва кольору.','пихатий::Зарозумілий.','жорстокий::Безжальний.','бурхливий::Буремний — неспокійний, як буря.']);
+T('s','z','Синонімом до слова <i>відозва</i> є','Д',Rs,['відповідь::Реакція на запитання.','заперечення::Незгода.','відправлення::Надсилання.','запрошення::Прохання прийти.','звернення::Відозва — письмове звернення із закликом.']);
+T('s','z','Синонімами до слова <i>потенціал</i> є всі, ОКРІМ','Г',Rs,['можливість::Синонім.','резерв::Синонім.','запас::Синонім.','умова::Обставина, від якої щось залежить.','здібність::Синонім.']);
+T('s','z','Синонімом до слова <i>масивний</i> є','Г',Rs,['наочний::Який можна побачити.','рухливий::Який багато рухається.','сучасний::Нинішній.','великий::Масивний — великий і важкий.','сильний::Близьке, але про силу, а не розмір.']);
+T('s','z','Синонімом до слова <i>ремствувати</i> є','Г',Rs,['реагувати::Відгукуватися на щось.','коментувати::Пояснювати.','створювати::Робити нове.','нарікати::Обидва — висловлювати невдоволення.','налагоджувати::Упорядковувати.']);
+T('s','z','Антонімами є слова кожної пари, ОКРІМ','В',Rs,['експорт — імпорт::Антоніми: вивезення — ввезення.','егоїзм — альтруїзм::Антоніми.','іммігрант — мігрант::Мігрант — будь-який переселенець, іммігрант — той, хто в’їхав у країну.','прогрес — регрес::Антоніми.','адресат — адресант::Антоніми: одержувач — відправник.']);
+M('s','z','Доберіть синоніми.','ДБГА','превентивний;тотальний;фіктивний;кардинальний','істотний;всеосяжний;передовий;підроблений;запобіжний',Rs);
+M('s','z','Доберіть синоніми.','ГДАВ','сердечний;сердешний::Не плутай із «сердечний».;розпачливий;ретельний','невтішний;лицемірний;старанний;щирий;бідолашний',Rs);
+M('s','z','Доберіть антоніми до поданих слів.','ВГБД','лебедіти::Лебедіти — лагідно говорити.;компенсувати;знаходити;деградувати','сахатися;губити;грубіянити;шкодити;відроджуватися',Rs);
+M('s','z','Доберіть антоніми до поданих слів.','ДАГВ','альтруїстичний;огидний;шкідливий;недалекий','принадний;свійський;тямущий;корисний;корисливий',Rs);
+M('s','z','Увідповідніть слово з його синонімом.','АБВГ','відраза;спокуса;царина;тенета','осоруга;зваба;галузь;пастка;каверза',Rs);
+M('s','z','Доберіть антоніми до поданих слів.','БАГВ','марнувати;звеличувати;прогресувати;роз’єднувати','ганьбити;заощаджувати;сполучати;занепадати;руйнувати',Rs);
+M('s','z','Доберіть синоніми.','ГВАБ','гаяти;плекати;потерпати;шанувати','страждати;поважати;викохувати;баритися;нехтувати',Rs);
+M('s','z','Доберіть антоніми до поданих слів.','БАГВ','щедрий;щирий;рішучий;ласкавий','лицемірний;скупий;суворий;боязкий;байдужий',Rs);
+
+const Rp='Пароніми розрізняємо за значенням. Склади з кожним словом звичне сполучення й порівняй.';
+T('p','z','Обидва слова, подані в дужках, можливі за змістом у реченні','В',Rp,['Це фахівець найвищого класу — справжній (профі, профан).::Профан — невіглас, підходить лише «профі».','Наша група здійснила (екскурс, екскурсію) центром Тернополя.::Екскурс — відступ у розповіді, підходить «екскурсію».','Протягом (століть, сторіч) український Степ належав кочовикам.::Століття і сторіччя — синоніми, обидва можливі.','Передвиборча (компанія, кампанія) була в самісінькому розпалі.::Компанія — товариство, підходить «кампанія».']);
+T('p','z','Лексично правильне словосполучення утворить прикметник <i>повчальний</i> з іменником','Г','Повчальний — той, що містить повчання: досвід, приклад, історія.',['заклад::Заклад навчальний.','план::План навчальний.','ефект::Ефект виховний, навчальний.','досвід::Правильно: повчальний досвід.','метод::Метод навчальний.']);
+M('p','z','Доберіть замість пропусків потрібні слова.','АВДБ','Замість паспорта можна подати […] про народження.;Це було натхненне й поетичне […] в коханні.;На вході чергові обов’язково перевіряють […] особи.;Лейтенант уважно занотував […] очевидця події.','свідоцтво;свідчення;освідчення;засвідчення;посвідчення',Rp);
+M('p','z','Утворіть лексично правильні словосполучення.','ГВБА','переводити;переказувати;підписувати;передплачувати','газети;ордери;кошти;через майдан;з хорватської','Перекладають тексти, переводять через дорогу, переказують гроші.');
+const G=(q,a,r,o)=>T('p','a','Доберіть слово для пропуску: «'+q+'»',a,r,o);
+G('Дистанційна форма відкриває нові можливості для … вищої освіти','Г',Rp,['отримання::Отримують лист, посилку.','набуття::Набувають досвіду, навичок.','одержання::Одержують речі, гроші.','здобуття::Освіту здобувають.']);
+G('До кожного учня вчитель має … підхід','В',Rp,['індивідуалізований::Пристосований до особи, але усталене сполучення інше.','індивідуалістичний::Властивий індивідуалістові, себелюбний.','індивідуальний::Окремий для кожного.','індивідуалістський::Пов’язаний з індивідуалізмом.']);
+G('Друзі зустрілися за вечерею в … обстановці, без краваток','Б',Rp,['неформалістичній::Пов’язана з формалізмом.','неформальній::Невимушеній, без офіційних умовностей.','неформеній::Не пов’язана з формою одягу.','безформній::Без чіткої форми.']);
+G('Студентка вивчає … технології та програмування','Г',Rp,['інформовані::Обізнані (про людей).','інформатичні::Стосуються інформатики, але усталене сполучення інше.','інформативні::Насичені інформацією.','інформаційні::Пов’язані з обробкою інформації.']);
+G('На зборах мешканці … питання про ремонт мосту','В',Rp,['підняли::Калька з російської.','виставили::Виставляють експонати, оцінки.','порушили::Питання порушують.','здійняли::Здіймають галас, бучу.']);
+G('Перш ніж робити висновок, варто … обидва списки','Б',Rp,['ідентифікувати::Установити тотожність.','порівняти::Визначити схоже й відмінне.','співставити::Ненормативне слово, правильно «зіставити».','протиставити::Показати лише протилежність.']);
+G('Дякую за твоє щире … до моєї бабусі','Б',Rp,['відношення::Відношення — у математиці та логіці.','ставлення::Ставлення — почуття й поведінка щодо когось.','відносини::Відносини — між державами, установами.','взаємини::Взаємини — між двома, сполучається з «між».']);
+G('Режисер запросив на прем’єру … конкурсу юних акторів','А',Rp,['дипломантів::Учасників, відзначених дипломом.','дипломатів::Представників держави за кордоном.','дипломників::Студентів, що пишуть дипломну роботу.','дипломів::Документів.']);
+
+const Rf='Згадай, у яких сполученнях ти чув або чула це слово, і заміни його українським.';
+const F=(w,a,o,s)=>T('i',s||'z',`Українським відповідником до іншомовного слова <i>${w}</i> є`,a,Rf,o);
+M('i','z','Доберіть українські відповідники до іншомовних слів.','БДАГ','критерій;фіаско;фактор;рецепт','чинник;мірило;учення;припис;провал',Rf);
+M('i','z','Доберіть українські відповідники до іншомовних слів.','АДБГ','абсолютний;автентичний;автономний;аналогічний','цілковитий;самостійний;сучасний;схожий;справжній',Rf);
+M('i','z','Доберіть українські відповідники до іншомовних слів.','АБГД','абориген;агресор;асистент;адвокат','туземець;загарбник;попередник;помічник;захисник',Rf);
+M('i','z','Доберіть українські відповідники до іншомовних слів.','ГДВА','фактор;критерій;лозунг;сфера','царина;віче;гасло;чинник;мірило',Rf);
+M('i','z','Доберіть українські відповідники до іншомовних слів.','ВГАБ','автентичність;домінування;лаконізм;превалювання','стислість;переважання;справжність;панування;мінливість',Rf);
+F('модерний','А',['сучасний::Модерний — новий, сучасний.','незвичний::Дивний, новий для когось.','важливий::Значущий.','граничний::Крайній.','прийнятний::Який можна прийняти.']);
+F('ремарка','Д',['співзвучність::Це консонанс.','послідовність::Черговість.','декорація::Оформлення сцени.','завершення::Кінець.','примітка::Ремарка — пояснення автора в п’єсі.']);
+F('домінувати','В',['підкорювати::Завойовувати.','змінювати::Робити іншим.','переважати::Домінувати — панувати, переважати.','захоплювати::Брати силою або зацікавлювати.','випереджати::Бути попереду.']);
+F('превалювати','Б',['перешкоджати::Заважати.','переважати::Превалювати — мати перевагу.','передбачати::Знати наперед.','переконувати::Доводити думку.','перебільшувати::Робити більшим, ніж є.']);
+F('латентний','Б',['важливий::Значущий.','прихований::Латентний — який не виявляється назовні.','сучасний::Нинішній.','беззаперечний::Безсумнівний.','перебільшений::Більший, ніж є.']);
+F('евфонія','А',['милозвучність::Евфонія — приємне звучання мови.','багатоголосся::Це поліфонія.','поетичність::Властивість поезії.','схожість::Подібність.','відмінність::Різниця.']);
+F('імпресія','А',['враження::Звідси й «імпресіонізм».','вираження::Це експресія.','зображення::Малюнок.','перебільшення::Це гіпербола.','припущення::Це гіпотеза.']);
+F('легальний','В',['можливий::Який може бути.','рівноцінний::Однаковий за вартістю.','законний::Легальний — дозволений законом.','ощадливий::Бережливий.','однаковий::Такий самий.']);
+F('опозиція','В',['заборона::Недозвіл.','примітка::Це ремарка.','протидія::Опозиція — протиставлення, опір.','завершення::Кінець.']);
+F('епатувати','А',['вражати::Епатувати — дивувати скандальною поведінкою.','супроводжувати::Іти поруч.','виражати::Передавати почуття.','виявляти::Знаходити.','окреслювати::Визначати межі.']);
+F('елемент','А',['складник::Елемент — частина цілого.','приклад::Зразок.','цілість::Протилежне.','єдність::Злагода.','мережа::Система зв’язків.']);
+F('паритет','В',['обдарованість::Талант.','однозначність::Одне тлумачення.','рівноправність::Паритет — рівність сторін.','спрямування::Напрям.','висвітлення::Подання теми.']);
+F('делікатний','В',['справжній::Це автентичний.','відвертий::Щирий.','ніжний::Делікатний — м’який, ніжний, тактовний.','відповідний::Який підходить.']);
+F('маклер','Д',['м’ясна страва::Маклер — особа.','гравець у хокеї::Маклер не пов’язаний зі спортом.','різновид танцю::Ні, це не танець.','клей::Ні, це не речовина.','торговий посередник::Маклер допомагає укладати угоди.'],'d');
+
+const Rw='Пряме значення — основне, його дає словник першим. Переносне виникає за схожістю.';
+T('w','z','Усі прикметники вжито в прямому значенні в рядку','Г',Rw,['гострий біль, минулі роки, живильна вода::Гострий біль — переносне.','глибоке озеро, золоте слово, жорсткий матрац::Золоте слово — переносне.','шовкова хустка, теплі спогади, ясне небо::Теплі спогади — переносне.','дитячі голоси, свіжий хліб, настільна лампа::Усі три — у прямому значенні.']);
+T('w','a','Переносне значення має прикметник у словосполученні','Б',Rw,['крила птаха::Пряме: частина тіла.','крила мрії::Переносне: мрія ніби підносить угору.','крило літака::Пряме: назва деталі.','крильця метелика::Пряме: частина тіла.']);
+T('w','a','Омонімами є слова в рядку','Б','Омоніми однакові за звучанням, але не пов’язані значенням. У багатозначного слова зв’язок між значеннями є.',['крила птаха — крила літака::Багатозначне слово: значення пов’язані.','коса дівоча — коса гостра::Омоніми: зачіска та інструмент.','адрес — адреса::Пароніми.','лелека — бусел::Синоніми.']);
+T('w','a','Історизмами є всі слова в рядку','А','Історизми називають те, чого вже немає.',['жупан, війт, мушкет::Зникли й предмети, і посади.','зигзиця, лицедій, перст::Архаїзми: зозуля, актор, палець.','легінь, ґринджоли, крисаня::Діалектизми: хлопець, сани, капелюх.','акаунт, блогер, хакер::Неологізми.']);
+T('w','a','Архаїзмами є всі слова в рядку','В','Архаїзми мають сучасний відповідник.',['кольчуга, соха, кріпак::Історизми.','клава, вінт, мама (плата)::Професіоналізми.','лицедій, зріти, ректи::Актор, бачити, говорити.','закон, наказ, протокол::Офіційно-ділова лексика.']);
+T('w','a','До офіційно-ділової лексики належать усі слова в рядку','В','Офіційно-ділова лексика трапляється в документах.',['радіус, клітина, іменник::Наукова лексика.','шпора, зашквар, агритися::Жаргонізми.','заява, протокол, посвідчення::Назви й слова документів.','говорити, книга, чорний::Стилістично нейтральні слова.']);
+T('w','a','Діалектизм ужито в реченні','Г','Діалектизм має літературний відповідник.',['Актор уклонився глядачам.::Усі слова загальновживані.','Блогерка показала новий допис.::Допис і блогерка — загальновживані або нові слова.','Козак одягнув жупан.::Жупан — історизм.','Легінь спускався стежкою до села.::Легінь — хлопець.']);
+T('w','a','Власне українськими є всі слова в рядку','Б','Звук [ф] та збіг голосних часто вказують на запозичення.',['фільм, аеропорт, біологія::Запозичені.','лелека, берегти, мрія::Власне українські.','атлас, компанія, фактор::Запозичені.','фланг, аура, фейлетон::Запозичені.']);
+M('w','a','Увідповідніть пару слів із назвою групи.','БГАД','бал (оцінка) — бал (танці);ефект — афект;красивий — гарний;любов — ненависть','синоніми;омоніми;фразеологізми;пароніми;антоніми','Спершу порівняй звучання, потім значення.');
+M('w','a','Увідповідніть слово з групою лексики.','ВАДБ','кольчуга::Обладунок, якого вже не носять.;зигзиця::Зозуля.;ґринджоли::Сани.;хакер::Нове слово з комп’ютерної сфери.','архаїзм;неологізм;історизм;жаргонізм;діалектизм','Чи існує предмет? Чи є сучасний відповідник? Де це слово вживають?');
+
+/* ===== ІЛЮСТРАЦІЇ (240×180) ===== */
+const bg=(c,g='',y=140)=>`<rect width="240" height="180" fill="${c}"/>${g?`<path d="M0 ${y}q60-10 120-4t120-2V180H0z" fill="${g}"/>`:''}`;
+const eye=(x,y,r=5)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#fff"/><circle cx="${x+r*.2}" cy="${y+r*.1}" r="${r*.55}" fill="#1c0b28"/>`;
+const dot=(x,y,r=3)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#1c0b28"/>`;
+const ln=(d,c='#1c0b28',w=3)=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
+const pa=(d,f)=>`<path d="${d}" fill="${f}"/>`;
+const ci=(x,y,r,f)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}"/>`;
+const el=(x,y,a,b,f,t='')=>`<ellipse cx="${x}" cy="${y}" rx="${a}" ry="${b}" fill="${f}" ${t&&`transform="rotate(${t} ${x} ${y})"`}/>`;
+const re=(x,y,w,h,f,r=0)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${f}"/>`;
+const cloud=(x,y,s,f)=>`<g transform="translate(${x} ${y}) scale(${s})" fill="${f}"><circle cx="0" cy="0" r="16"/><circle cx="20" cy="-10" r="20"/><circle cx="44" cy="-2" r="17"/><rect x="-14" y="-2" width="74" height="18" rx="9"/></g>`;
+const drop=(x,y,s,f='#4aa8e0')=>`<path transform="translate(${x} ${y}) scale(${s})" d="M0-14C6-4 10 1 10 7A10 10 0 0 1-10 7C-10 1-6-4 0-14z" fill="${f}"/>`;
+const tx=(x,y,s,t,f='#3a1058',a='middle')=>`<text x="${x}" y="${y}" font-size="${s}" font-weight="800" fill="${f}" text-anchor="${a}" font-family="Montserrat,Arial">${t}</text>`;
+const smile=(x,y,w,c='#1c0b28')=>ln(`M${x-w} ${y}q${w} ${w} ${w*2} 0`,c,3);
+const split=(a,b)=>`<g clip-path="inset(0 120px 0 0)">${a}</g><g>${b}</g><path d="M120 0v180" stroke="#fff" stroke-width="5"/>`;
+const half=c=>`<path d="M120 0h120v180H120z" fill="${c}"/>`;
+const ART={
+'корисливе молоко':bg('#cfeaf5','#9fd0e6',146)+pa('M78 58h70v106H78z','#fff')+pa('M148 58l20-10v104l-20 12z','#d5dfea')+pa('M78 58l14-30h56l0 30z','#4aa8e0')+pa('M148 28l20 20-20 10z','#2b84bd')+re(92,14,56,14,'#2b84bd',2)+tx(113,152,13,'МОЛОКО','#2b84bd')+eye(98,84,9)+eye(128,84,9)+pa('M86 70l24 8-3 6-23-8zM140 70l-24 8 3 6 23-8z','#1c0b28')+ln('M98 108q16 12 34-4','#1c0b28',4)+ln('M80 118Q48 118 50 146M150 116q40 0 40 28','#3a1058',6)+[[40,158],[62,160],[50,146],[186,158],[206,160],[196,146],[174,162],[28,164],[218,166]].map(([x,y])=>ci(x,y,11,'#ffc93c')+`<circle cx="${x}" cy="${y}" r="7" fill="none" stroke="#d99b2b" stroke-width="2.5"/>`).join(''),
+'вірна відповідь':bg('#ffe7b0','#a9c86a',146)+pa('M52 92q-20-6-24-26 14 4 30 14z','#8a5a3c')+el(98,112,52,32,'#a86a3a')+re(60,128,13,38,'#8a5a3c',6)+re(80,132,13,34,'#a86a3a',6)+re(114,132,13,34,'#8a5a3c',6)+re(132,126,13,40,'#a86a3a',6)+ci(152,78,31,'#a86a3a')+pa('M126 56q-18 4-16 36 14 4 22-18zM168 50q18 0 20 30-12 6-22-14z','#6d4022')+el(172,90,17,13,'#f7d9a8')+el(183,83,6,5,'#1c0b28')+eye(146,72,6)+eye(164,70,6)+re(126,102,44,8,'#e5484d',4)+ci(150,112,6,'#ffc93c')+`<g transform="rotate(8 196 116)">`+re(172,92,52,48,'#fff',3)+ln('M180 104h36M180 112h30','#bba9cc',3)+ln('M184 126l8 8 18-18','#4caf6a',6)+'</g>'+pa('M206 26c6-12 22-6 16 6-3 7-12 12-16 16-4-4-13-9-16-16-6-12 10-18 16-6z','#e5484d'),
+'рахую, що це так':bg('#ead0fa')+re(20,34,128,110,'#8a5a3c',6)+re(30,44,108,90,'#fff3d6',2)+[58,76,94,112].map((y,i)=>ln(`M30 ${y}h108`,'#8a5a3c',3)+[0,1,2,3,4,5].map(k=>el((k<=i?38:62)+k*13,y,6,8,['#e5484d','#ffc93c','#4aa8e0','#4caf6a'][i])).join('')).join('')+pa('M150 180q4-46 40-46t44 46z','#9929e2')+ci(190,100,30,'#f6c9a4')+pa('M160 98q-4-38 30-38t32 36q-12-18-32-18t-30 20z','#6d4022')+eye(180,100,6)+eye(202,100,6)+ln('M184 118q8-5 14 0','#1c0b28',3)+ln('M172 88l14-4M196 84l14 4','#6d4022',3)+ln('M170 150L140 116','#f6c9a4',9)+cloud(168,28,.8,'#fff')+tx(186,34,14,'2+2=?'),
+'здавати іспит':bg('#cfe6d6')+re(0,0,240,42,'#3a1058')+tx(120,28,18,'ПУНКТ ПРИЙОМУ','#ffc93c')+re(14,42,10,100,'#8a5a3c')+re(216,42,10,100,'#8a5a3c')+pa('M134 130q2-34 30-34t32 34z','#4caf6a')+ci(164,76,21,'#f6c9a4')+pa('M142 70q2-20 22-20t22 20z','#e5484d')+re(138,68,58,5,'#c2333a',2)+eye(157,78,4.5)+eye(172,78,4.5)+`<ellipse cx="164" cy="89" rx="4" ry="5" fill="#7a3f1d"/>`+re(0,126,240,54,'#a86a3a')+re(0,122,240,9,'#c98a4e')+ln('M20 176L62 108','#9929e2',18)+ci(66,102,9,'#f6c9a4')+`<g transform="rotate(-10 92 82)">`+re(66,52,56,68,'#fff',3)+tx(94,70,13,'ІСПИТ','#e5484d')+ln('M74 82h40M74 91h40M74 100h26','#bba9cc',3)+'</g>'+re(182,104,34,20,'#ffc93c',3)+tx(199,119,12,'№ 7'),
+'оливкове масло':bg('#ffe1b8','#d99b5c',138)+el(120,142,96,18,'#fff')+el(120,139,80,12,'#d5dfea')+pa('M52 88h112v48H52z','#ffe27a')+pa('M52 88l26-24h112l-26 24z','#fff0ad')+pa('M164 88l26-24v48l-26 24z','#e8c04a')+[[70,102],[96,120],[126,104],[148,122],[112,76],[146,72],[178,92]].map(([x,y])=>el(x,y,10,8,'#7a9a3a')+ci(x+3,y-1,3,'#e5484d')).join('')+eye(98,100,0)+ln('M30 130L46 60','#b8c6d0',7)+pa('M40 66l10-38 10 4-8 38z','#d5dfea')+tx(202,40,40,'?','#e5484d'),
+'виключні здібності':bg('#cfeaf5')+pa('M56 180q4-40 62-40t62 40z','#9929e2')+el(118,92,48,54,'#f6c9a4')+pa('M118 38q48 2 48 54t-48 54q28-22 28-54t-28-54z','#e8b58c')+eye(98,108,7)+eye(136,108,7)+ln('M106 130q12-6 24 0','#1c0b28',3)+pa('M70 90q-6-54 48-54t48 54q-8-16-20-18H90q-14 2-20 18z','#6d4022')+re(94,28,48,54,'#fff',6)+re(100,34,36,42,'#e6edf4',4)+re(108,40,20,30,'#d5dfea',3)+pa('M108 55h20v15h-20z','#8f9bab')+tx(118,52,9,'УВІМК','#4caf6a')+tx(118,66,9,'ВИМК','#fff')+ln('M196 48L146 62','#f6c9a4',10)+pa('M194 40l46-14v28l-40 6z','#4caf6a')+ln('M50 40l-10-8M46 58H32M58 24l-4-12','#ffc93c',4),
+'освічене перехрестя':bg('#ffd9a0')+pa('M0 124h240v56H0z','#6f6a88')+pa('M70 180l26-56h48l26 56z','#55506b')+ln('M120 132v10M120 152v12','#fff',4)+[84,100].map(y=>'').join('')+re(114,104,12,50,'#3a1058')+re(90,34,60,86,'#3a1058',12)+ci(120,56,13,'#e5484d')+ci(120,82,13,'#ffc93c')+ci(120,107,9,'#4caf6a')+eye(112,56,5)+eye(128,56,5)+smile(120,82,6)+pa('M120 4l52 18-52 18-52-18z','#1c0b28')+pa('M98 28v12q22 10 44 0V28l-22 8z','#3a1058')+ln('M168 22v22','#ffc93c',3)+ci(168,47,4,'#ffc93c')+ln('M92 92Q66 96 60 78','#3a1058',6)+`<g transform="rotate(-20 46 70)">`+re(22,60,50,22,'#fff3d6',4)+ln('M30 68h34M30 75h24','#d99b2b',2.5)+ci(66,82,6,'#e5484d')+'</g>'+re(168,120,0,0,'none')+pa('M176 134h44l8 14v14h-60v-14z','#4aa8e0')+ci(184,163,7,'#1c0b28')+ci(214,163,7,'#1c0b28'),
+'відкрити вікно':bg('#d8c4f5')+re(54,22,122,122,'#fff',4)+re(62,30,106,106,'#8fd0f5')+cloud(76,64,.6,'#fff')+ci(146,50,10,'#ffc93c')+pa('M62 136v-22q26-18 52-6t54-8v36z','#7cc06a')+ln('M115 30v106M62 84h106','#fff',7)+re(44,142,142,10,'#e6d6f2',3)+pa('M54 22h50q-6 26-34 34-10 2-16-4z','#d5dfea')+pa('M54 22q10 22 28 24 18-8 22-24z','#8f9bab')+`<g transform="rotate(32 170 70)">`+re(118,58,84,14,'#e5484d',7)+pa('M118 58q-22-4-24 16 12-8 24-2z','#b8c6d0')+ci(192,65,4,'#fff')+'</g>'+ln('M56 60l-14 6M50 76l-12 10','#3a1058',3),
+'несподіваний сюрприз':bg('#ffd6ea','#e8a0bd',146)+pa('M60 104h100v62H60z','#9929e2')+pa('M110 104h50v62h-50z','#7a1cba')+re(100,104,20,62,'#ffc93c')+pa('M50 100l100-34 6 16-100 34z','#7a1cba').replace('/>',' transform="rotate(-24 60 100)"/>')+ln('M112 104l-14-8 28-8-28-8 28-8-26-8','#8f9bab',4)+ci(112,44,24,'#ffc93c')+eye(103,42,7)+eye(121,42,7)+`<ellipse cx="112" cy="57" rx="7" ry="6" fill="#7a3f1d"/>`+pa('M92 30l8-26 12 18 12-18 8 26z','#e5484d')+ci(100,4,4,'#4aa8e0')+ci(124,4,4,'#4aa8e0')+ln('M90 54l-20-10M134 54l20-10','#ffc93c',6)+tx(192,70,44,'!!','#e5484d')+tx(34,72,40,'!','#e5484d')+[[24,30],[206,24],[176,30],[60,24],[214,110],[30,108]].map(([x,y],i)=>re(x,y,8,8,['#4aa8e0','#4caf6a','#ffc93c'][i%3],2)).join(''),
+'вільна вакансія':bg('#8fd0f5')+cloud(24,46,.9,'#fff')+cloud(166,140,1,'#fff')+cloud(18,152,.8,'#fff')+pa('M84 80Q50 30 14 52q14 2 18 10-12 2-16 10 16-2 24 8 10-6 44 10z','#fff')+pa('M152 80q34-50 70-28-14 2-18 10 12 2 16 10-16-2-24 8-10-6-44 10z','#fff')+re(86,40,64,60,'#9929e2',10)+re(94,48,48,44,'#b45ff0',6)+re(78,100,80,16,'#7a1cba',6)+re(114,116,8,22,'#3a1058')+ln('M118 138l-26 10M118 138l26 10M118 138v12','#3a1058',6)+ci(92,150,4,'#1c0b28')+ci(144,150,4,'#1c0b28')+ci(118,152,4,'#1c0b28')+eye(108,66,6)+eye(128,66,6)+smile(118,78,8)+ln('M92 168q26 10 52 0','#fff',3),
+'присутні словники':bg('#ffe1b8')+re(16,14,208,66,'#2f6b4a',4)+tx(120,44,16,'ХТО ПРИСУТНІЙ?','#fff')+[[50,'#e5484d','А–Л'],[120,'#4aa8e0','М–Я'],[190,'#9929e2','А–Я']].map(([x,c,t],i)=>re(x-24,82-(i===1?6:0),48,70,c,4)+re(x+18,86-(i===1?6:0),6,62,'#fff')+tx(x-3,142-(i===1?6:0),12,t,'#fff')+eye(x-10,104-(i===1?6:0),6)+eye(x+7,104-(i===1?6:0),6)+smile(x-2,116-(i===1?6:0),6)).join('')+ln('M146 96l14-36','#f6c9a4',6)+ci(161,56,6,'#f6c9a4')+re(0,150,240,30,'#a86a3a')+re(0,146,240,8,'#c98a4e')+pa('M172 26h42v24h-26l-10 8 2-8h-8z','#fff').replace('#fff','none'),
+'спускатися вниз':bg('#cfe6d6')+pa('M0 60h50v28h40v28h40v28h40v28h70v8H0z','#8a4fc0')+pa('M0 60h50v8H0zM50 88h40v8H50zM90 116h40v8H90zM130 144h40v8h-40z','#b58be0')+pa('M98 88q0-24 16-24t16 24v4H98z','#e5484d')+ci(114,48,15,'#f6c9a4')+pa('M99 46q0-18 16-18t14 14q-14-6-30 4z','#3a1058')+dot(110,49,2)+dot(121,49,2)+smile(116,54,4)+ln('M106 92v22M124 92l8 22','#3a1058',7)+re(168,24,60,30,'#ffc93c',4)+tx(198,44,16,'ВНИЗ')+re(194,54,6,16,'#8a5a3c')+re(168,68,60,30,'#ffc93c',4)+tx(198,88,16,'ВНИЗ')+re(194,98,6,52,'#8a5a3c')+ln('M152 30v52M140 70l12 14 12-14','#e5484d',6)+ln('M22 98v40M12 128l10 12 10-12','#ffc93c',6),
+'хронометраж часу':bg('#ead0fa')+ln('M56 38l-12-12M184 38l12-12','#3a1058',8)+re(110,8,20,18,'#3a1058',3)+re(102,4,36,10,'#e5484d',4)+ci(120,98,70,'#3a1058')+ci(120,98,60,'#fff')+Array.from({length:12},(_,i)=>`<path d="M120 44v9" stroke="#3a1058" stroke-width="4" transform="rotate(${i*30} 120 98)"/>`).join('')+re(114,60,12,8,'#9929e2',2)+ci(120,102,32,'#9929e2')+ci(120,102,26,'#fff3d6')+eye(111,97,5)+eye(129,97,5)+`<ellipse cx="120" cy="113" rx="5" ry="5" fill="#7a3f1d"/>`+ln('M156 66l12-10','#e5484d',4)+ln('M22 70h16M16 92h20M22 114h16M202 70h16M204 92h20M202 114h16','#9929e2',4),
+'дзеркало заднього вигляду':bg('#bfe3f7','#6f6a88',128)+pa('M0 0h240v20H0z','#3a1058')+ln('M120 18v16','#1c0b28',9)+re(24,32,192,86,'#1c0b28',26)+re(34,41,172,68,'#d9efc2',20)+pa('M34 92q80-14 172 0-4 17-24 17H58q-20 0-24-17z','#7cc06a')+el(120,88,36,26,'#ff8f3a')+ln('M120 70q-6-26 14-28','#ff8f3a',9)+pa('M96 58l8-18 12 14zM144 58l-8-18-12 14z','#e07420')+ci(120,62,14,'#ff8f3a')+el(107,104,9,7,'#e07420')+el(133,104,9,7,'#e07420')+ln('M116 80l8 6M124 80l-8 6','#7a3f1d',3)+ln('M94 82h8M92 90h9M138 82h8M139 90h9','#c8641e',3)+ci(58,160,20,'none')+pa('M20 180a50 50 0 0 1 100 0h-12a38 38 0 0 0-76 0z','#1c0b28')+ln('M70 142v38','#1c0b28',8),
+'відчинити засідання':bg('#cfeaf5','#a9c0d6',150)+re(70,10,100,146,'#6d4022',4)+re(78,18,84,138,'#a86a3a',2)+re(88,28,64,42,'#8a5230',2)+re(88,108,64,38,'#8a5230',2)+re(76,76,88,24,'#ffc93c',3)+tx(120,93,11.5,'ЗАСІДАННЯ')+ci(150,104,0,'none')+eye(108,46,7)+eye(132,46,7)+`<ellipse cx="120" cy="61" rx="6" ry="4" fill="#3a1f0c"/>`+`<g transform="rotate(-14 190 112)">`+`<circle cx="214" cy="112" r="15" fill="none" stroke="#d99b2b" stroke-width="8"/>`+re(156,108,46,8,'#d99b2b')+re(160,114,6,12,'#d99b2b')+re(172,114,6,9,'#d99b2b')+'</g>'+pa('M10 150q4-28 24-28t24 28z','#9929e2')+ci(34,106,15,'#f6c9a4')+dot(30,105,2)+dot(40,105,2)+ln('M32 113h7','#1c0b28',2)+pa('M19 102q2-14 15-14t15 14z','#1c0b28'),
+'запальний ентузіазм':bg('#3a1058')+`<circle cx="120" cy="64" r="58" fill="#ff8f3a" opacity=".25"/>`+pa('M120 2c24 26 38 40 38 64a38 38 0 0 1-76 0c0-20 14-28 16-46 8 8 14 10 16 18 6-10 6-22 6-36z','#ff8f3a')+pa('M120 38c14 14 20 24 20 36a20 20 0 0 1-40 0c0-12 10-18 12-26 4 4 6 4 8-10z','#ffc93c')+re(110,86,20,84,'#f7d9a8',3)+re(120,86,10,84,'#e8c79a')+el(120,84,17,20,'#e5484d')+eye(113,80,5)+eye(127,80,5)+smile(120,90,6,'#fff')+ln('M110 116L74 94M130 116l36-22','#f7d9a8',7)+ln('M112 168l-14 8M128 168l14 8','#f7d9a8',7)+[[40,40],[200,34],[50,110],[196,120],[24,76],[214,80]].map(([x,y])=>pa(`M${x} ${y-8}q5 8 0 14-7-5 0-14z`,'#ffc93c')).join(''),
+'захисний імунітет':bg('#d9efc2')+pa('M120 24l56 18v44q0 50-56 78-56-28-56-78V42z','#7a1cba')+pa('M120 24l56 18v44q0 50-56 78z','#5b1f86')+pa('M120 38l42 14v34q0 38-42 60-42-22-42-60V52z','#ead0fa')+eye(105,76,8)+eye(135,76,8)+smile(120,92,10)+`<g transform="translate(150 98) scale(.42)">`+pa('M0-50l50 16v40q0 44-50 68-50-24-50-68v-40z','#ffc93c')+pa('M0-36l36 12v30q0 34-36 52-36-18-36-52v-30z','#fff3d6')+eye(-13,-4,9)+eye(13,-4,9)+ln('M-10 18q10 8 20 0','#1c0b28',5)+'</g>'+[[30,48,14],[214,40,12],[26,128,12],[212,140,14]].map(([x,y,r])=>[0,45,90,135].map(a=>`<path d="M${x-r-6} ${y}h${2*r+12}" stroke="#2f8a57" stroke-width="4" stroke-linecap="round" transform="rotate(${a} ${x} ${y})"/>`).join('')+ci(x,y,r,'#4caf6a')+dot(x-4,y-2,2.2)+dot(x+4,y-2,2.2)+ln(`M${x-4} ${y+6}q4-4 8 0`,'#1c0b28',2)).join(''),
+'внутрішній інтер’єр':bg('#ffe7b0')+[0,1,2].map(i=>{const s=[1,.5,.24][i],x=[0,60,91][i],y=[0,38,60][i];return `<g transform="translate(${x} ${y}) scale(${s})">`+re(8,8,224,164,['#ffd9a0','#ead0fa','#cfeaf5'][i])+pa('M8 172l36-40h152l36 40z',['#c98a4e','#a77bd6','#4aa8e0'][i])+ln('M8 8l36 30M232 8l-36 30M44 38h152v94H44z','#3a1058',i?6:3)+(i<2?pa('M24 172v-36q0-10 10-10h14q8 0 8 10v36z',['#e5484d','#ffc93c'][i])+pa('M206 90l12-32h-26zM203 90h6v66h-6z',['#9929e2','#e5484d'][i]):eye(100,82,16)+eye(140,82,16)+ln('M100 112q20 16 40 0','#1c0b28',8))+'</g>'}).join(''),
+'головний лейтмотив':bg('#d8c4f5')+[40,58,76,94,112].map(y=>ln(`M0 ${y+20}h240`,'#fff',3)).join('')+el(100,128,34,26,'#3a1058','-18')+re(124,34,10,94,'#3a1058')+pa('M124 34q40 6 48 44-18-18-48-16z','#3a1058')+eye(90,124,7)+eye(110,120,7)+smile(102,134,8,'#fff')+pa('M96 36l-4-30 18 14 18-18 18 18 18-14-6 30z','#ffc93c')+ci(110,18,3,'#e5484d')+ci(128,10,3,'#4aa8e0')+ci(146,18,3,'#e5484d')+[[30,96],[204,118],[214,66]].map(([x,y])=>el(x,y,9,7,'#8a4fc0','-18')+re(x+6,y-30,3,30,'#8a4fc0')).join(''),
+'промисловий легіон':bg('#f7d9a8','#c98a4e',146)+re(28,64,22,84,'#8f9bab')+re(196,50,22,98,'#8f9bab')+cloud(30,46,.7,'#d5dfea')+cloud(186,32,.8,'#d5dfea')+pa('M80 160q0-44 40-44t40 44z','#b8c6d0')+pa('M80 160q0-44 40-44v44z','#d5dfea')+ln('M96 132h48M90 146h60','#8f9bab',4)+re(84,156,72,16,'#e5484d',3)+ci(120,86,26,'#f6c9a4')+pa('M92 88q-2-36 28-36t28 36l-8-2q0-16-20-16t-20 16z','#d99b2b')+re(92,80,8,24,'#d99b2b',2)+re(140,80,8,24,'#d99b2b',2)+re(104,30,14,26,'#e5484d')+re(124,22,14,34,'#c2333a')+cloud(108,14,.4,'#6f6a88')+cloud(130,6,.4,'#6f6a88')+eye(111,88,5)+eye(129,88,5)+ln('M112 101h16','#1c0b28',3)+re(150,104,38,60,'#c2333a',8)+`<circle cx="169" cy="134" r="10" fill="none" stroke="#ffc93c" stroke-width="7" stroke-dasharray="5 3"/>`+ln('M64 168V70','#8a5a3c',6)+pa('M64 48l-9 24h18z','#8f9bab')+ln('M84 134L64 122','#f6c9a4',9),
+'меморіальний пам’ятник':bg('#bfe3f7','#8fc47a',146)+re(62,132,116,34,'#8f9bab')+re(54,160,132,12,'#6f7a88')+re(74,138,92,20,'#ffc93c',2)+tx(120,152,10.5,'ПАМ’ЯТНИКОВІ')+re(92,86,56,46,'#b8c6d0')+re(120,86,28,46,'#a3b1bf')+re(86,82,68,8,'#d5dfea')+eye(108,106,6)+eye(132,106,6)+ln('M112 120q8 5 16 0','#3a1058',3)+re(104,50,32,32,'#b8c6d0')+re(120,50,16,32,'#a3b1bf')+re(100,46,40,6,'#d5dfea')+dot(114,64,2.5)+dot(126,64,2.5)+smile(120,70,4)+re(112,26,16,20,'#b8c6d0')+re(109,23,22,4,'#d5dfea')+dot(117,34,1.6)+dot(123,34,1.6)+ln('M92 100L66 92M148 100l26-8','#a3b1bf',7)+cloud(20,50,.7,'#fff')+cloud(180,40,.7,'#fff')+ln('M196 170v-30M190 146l6-8 6 8','#e5484d',4),
+'повстали проблеми':bg('#ff8f5a','#7a3f1d',146)+ci(198,38,20,'#ffc93c')+[[60,0],[118,-14],[178,2]].map(([x,d],i)=>`<g transform="translate(${x} ${100+d})">`+pa(['M-28 0l8-30 18 10 14-16 10 20 10 14-4 34q-26 14-50 2z','M-30 30q-6-60 30-62t32 62q-30 12-62 0z','M-26-20l24-14 28 12 4 44-28 14-30-10z'][i],['#9929e2','#3a1058','#c2333a'][i])+pa('M-22-16l20 8-2 6-20-8zM22-16L2-8l2 6 20-8z','#fff')+eye(-9,-1,6)+eye(11,-1,6)+pa('M-12 16q12-10 26 0l-4 6h-18z','#fff')+ln('M28 6l14-16','#3a1058',6)+ln('M44 44V-52','#6d4022',5)+(i===1?pa('M36-52q8-18 16 0l-8-6z','#d5dfea'):ln('M35-70v14h18v-14M44-74v18','#d5dfea',4))+'</g>').join('')+re(20,12,84,26,'#fff',3)+tx(62,30,13,'ГЕТЬ РІШЕННЯ','#c2333a').replace('font-size="13"','font-size="9.5"')+ln('M62 38v40','#6d4022',4),
+'заказати букет':bg('#ffe1ec')+pa('M86 104h68l-22 64h-24z','#fff3d6')+pa('M120 104h34l-22 64h-12z','#ead6ae')+ln('M100 104L84 66M120 104V50M140 104l18-38M108 104l-4-30M132 104l6-30','#4caf6a',5)+[[82,58,'#e5484d'],[120,42,'#9929e2'],[160,58,'#ffc93c'],[102,72,'#ffc93c'],[140,72,'#e5484d']].map(([x,y,c])=>[0,72,144,216,288].map(a=>`<ellipse cx="${x}" cy="${y-10}" rx="7" ry="10" fill="${c}" transform="rotate(${a} ${x} ${y})"/>`).join('')+ci(x,y,6,'#fff3d6')).join('')+`<circle cx="120" cy="92" r="74" fill="none" stroke="#e5484d" stroke-width="12"/>`+ln('M68 40l104 104','#e5484d',12)+re(94,126,52,8,'#e5484d',4),
+'перевести текст':bg('#cfe6d6')+pa('M0 116h240v64H0z','#55506b')+[8,56,104,152,200].map(x=>pa(`M${x+8} 122h24l-6 52H${x-6}z`,'#fff')).join('')+re(0,108,240,9,'#b8c6d0')+pa('M36 142q0-40 24-40t24 40z','#9929e2')+ci(60,82,21,'#f6c9a4')+pa('M39 80q0-24 22-24t20 22q-20-10-42 2z','#6d4022')+eye(54,84,4.5)+eye(69,84,4.5)+smile(62,93,5)+ln('M50 142v20M70 142v20','#3a1058',8)+ln('M82 118l26 0','#f6c9a4',8)+re(108,76,62,70,'#fff',4)+re(108,76,10,70,'#4aa8e0',4)+tx(143,94,13,'ТЕКСТ','#e5484d')+eye(134,108,6)+eye(152,108,6)+smile(143,122,7)+ln('M128 136h32','#bba9cc',3)+ln('M126 146v18M152 146v18','#4aa8e0',7)+re(200,20,30,30,'#4aa8e0',4)+pa('M215 24l10 20h-20z','#fff')+re(212,50,6,60,'#8f9bab')+ln('M160 60h28M180 52l8 8-8 8','#e5484d',4),
+'коса':split(bg('#ffe1ec')+pa('M20 180q4-34 40-34t40 34z','#9929e2')+el(60,96,28,32,'#f6c9a4')+pa('M30 100q-6-48 30-48t30 48q-8-22-30-22t-30 22z','#a34c12')+eye(50,98,5)+eye(70,98,5)+smile(60,112,6)+[118,132,146,160].map((y,i)=>el(92-i*1.5,y,9,9,i%2?'#8a3f0e':'#a34c12')).join('')+el(90,104,9,10,'#8a3f0e')+pa('M80 168l7 6 7-6v12H80z','#e5484d'),half('#d9efc2')+pa('M120 150q60-14 120 0v30H120z','#7cc06a')+ln('M150 172L206 20','#8a5a3c',7)+pa('M208 22q-60-14-78 40 34-24 80-22z','#b8c6d0')+pa('M208 22q-50-4-78 40 24-30 80-30z','#8f9bab')+ln('M174 112l18 8','#8a5a3c',6)+ln('M212 172l4-22M222 172l0-18M134 172l2-18M226 160l6-14','#3f8a3a',4)),
+'кран':split(bg('#cfeaf5')+pa('M20 60h52q20 0 20 22v16H72V88q0-6-6-6H20z','#8f9bab')+pa('M20 60h52q20 0 20 22v4q-6-14-20-14H20z','#d5dfea')+re(42,40,12,22,'#6f7a88')+re(28,32,40,12,'#e5484d',6)+re(10,52,14,38,'#6f7a88',3)+drop(82,122,1)+drop(82,152,.7)+el(82,172,24,5,'#4aa8e0'),half('#ffe7b0')+re(154,40,14,126,'#ffc93c')+ln('M154 52l14 14-14 14 14 14-14 14 14 14-14 14 14 14','#d99b2b',3)+re(128,30,106,12,'#ffc93c')+re(128,42,18,18,'#8f9bab')+pa('M154 30l7-18 7 18z','#ffc93c')+ln('M161 12L230 30M161 12l-32 18','#3a1058',2)+ln('M216 42v50','#3a1058',3)+re(198,92,36,24,'#e5484d',2)+re(140,162,44,12,'#6f7a88')+re(150,42,22,18,'#4aa8e0',3)),
+'ключ':split(bg('#ead0fa')+`<g transform="rotate(-38 60 92)"><circle cx="60" cy="50" r="20" fill="none" stroke="#d99b2b" stroke-width="11"/>`+re(55,68,10,72,'#d99b2b')+re(64,116,16,8,'#d99b2b')+re(64,130,12,8,'#d99b2b')+'</g>'+ln('M20 30l-8-6M16 48H6M36 16l-2-10','#fff',3),half('#d9efc2')+pa('M120 110q60-24 120-6v76H120z','#7cc06a')+pa('M176 100q-34 24-20 50 8 16 0 30h52q-10-16 2-34 12-20-10-46z','#4aa8e0')+el(188,100,22,9,'#8fd0f5')+ln('M188 98V70M180 96q-4-22-18-20M196 96q4-22 18-20','#4aa8e0',5)+el(150,108,16,11,'#8f9bab')+el(222,110,14,10,'#8f9bab')+ln('M172 130q12 6 24 0M168 152q14 6 28 0','#cfeaf5',3)),
+'бал':split(bg('#fff3cd')+re(22,24,78,132,'#fff',4)+ln('M32 44h58M32 56h58M32 68h40','#d3c4e0',4)+`<circle cx="61" cy="112" r="28" fill="none" stroke="#e5484d" stroke-width="5"/>`+tx(61,122,28,'12','#e5484d')+ln('M80 34l6 6 12-14','#4caf6a',5),half('#3a1058')+pa('M180 0l-50 180h100z','#5b2a80')+el(180,168,50,8,'#ffc93c')+ci(168,54,12,'#f6c9a4')+pa('M156 52q0-16 14-14t10 12z','#1c0b28')+pa('M158 66h20l4 50h-10l-4-26-4 26v44h-9l-2-60z','#2f2840')+re(154,112,9,50,'#2f2840')+re(170,112,9,50,'#2f2840')+ci(196,60,11,'#f6c9a4')+pa('M184 58q2-16 14-14 12 2 10 18-10-10-24-4z','#c8641e')+pa('M188 70h16l4 26 22 66h-52l12-66z','#e5484d')+ln('M178 76l12 4M176 72l28-22','#f6c9a4',5)+ln('M140 30v16M134 38h12M222 22v12M216 28h12','#ffc93c',3))
+};
+
+/* ===== ЛОГІКА ===== */
+{
+const $=i=>document.getElementById(i);
+const store={get(k,d){try{const v=localStorage.getItem('leksika-'+k);return v?JSON.parse(v):d}catch{return d}},set(k,v){try{localStorage.setItem('leksika-'+k,JSON.stringify(v))}catch{}}};
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const pl=(n,a,b,c)=>{const x=n%100,y=n%10;return n+' '+(x>10&&x<15?c:y===1?a:y>1&&y<5?b:c)};
+const cap=s=>s[0].toUpperCase()+s.slice(1),pom=n=>pl(n,'помилка','помилки','помилок'),zav=n=>pl(n,'завдання','завдання','завдань');
+const KN={z:'Зайве слово',n:'Не те значення',k:'Ненормативне слово',v:'Калькований вислів'};
+const KH={z:'Зайве слово: його зміст уже є в іншому слові.',n:'Слово існує, але означає інше.',k:'Такого слова в літературній мові немає.',v:'Слова нормативні, але сполучення скопійоване з іншої мови або порушує звичну форму.'};
+/* помилка: w хибно, r правильно, k вид, s джерело, x пояснення, a частина хибна, b правильна, alt варіанти */
+const W=ERR.map(([w,r,k,s,x,e])=>{const m=e.match(/\{([^|]+)\|([^}]+)\}/),i=e.indexOf(m[0]);return {w,r,k,s,x,a:m[1],alt:m[2].split('/'),b:m[2].split('/')[0],l:e.slice(0,i),t:e.slice(i+m[0].length),id:'e:'+w}});
+const BY=Object.fromEntries(W.map(w=>[w.w,w]));
+const good=w=>w.l+`<b class="gd">${w.b}</b>`+w.t;
+const pic=p=>`<svg class="art" viewBox="0 0 240 180" role="img" aria-label="Ілюстрація">${ART[p]}</svg>`;
+let know=store.get('know',{}),seen=store.get('seen',{}),md=store.get('modes',{}),fav=store.get('fav',[]),bestS=store.get('sim',null),D=null,S=store.get('run',null),tick=0,back='';
+const Q=id=>BANK.find(q=>q.id===id);if(S&&S.list.some(i=>!Q(i)))S=null;
+const learn=(k,ok)=>{know[k]=ok?1:0;store.set('know',know)};
+const mist=()=>BANK.filter(q=>seen[q.id]===0);
+function badge(){const n=mist().length+weak().length;$('mc').hidden=!n;$('mc').textContent=n>99?'99+':n}
+
+/* ===== головна ===== */
+const AR=W.filter(w=>ART[w.w]);let hq=shuf(AR),hi=0;$('n0').textContent=pom(W.length);
+function hero(){const w=hq[hi%hq.length],o=shuf([w,...shuf(AR.filter(x=>x!==w)).slice(0,3)]);$('ha').innerHTML=pic(w.w);$('hx').innerHTML='';$('hg').innerHTML=o.map(x=>`<button data-p="${x.w}">${cap(x.w)}</button>`).join('');
+ $('hg').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const ok=b.dataset.p===w.w;for(const x of $('hg').children){x.disabled=true;if(x.dataset.p===w.w)x.classList.add('ok');else if(x===b)x.classList.add('no')}learn(w.id,ok);badge();$('hx').innerHTML=`<b>${ok?'Так, це вона':'Це «'+w.w+'»'}</b>Правильно: <b class="gd">${w.r}</b>. ${w.x}`}}
+$('hb').onclick=()=>{hi++;hero()};
+$('gs').innerHTML=AR.map(w=>`<button data-word="${w.w}">${pic(w.w)}<b class="wr">${cap(w.w)}</b><span>Правильно: ${w.r}</span></button>`).join('');
+$('gp').onclick=()=>$('gs').scrollBy({left:-$('gs').clientWidth*.8,behavior:'smooth'});$('gn').onclick=()=>$('gs').scrollBy({left:$('gs').clientWidth*.8,behavior:'smooth'});
+
+/* ===== словник ===== */
+let df={t:'',a:'',q:''};
+const nz=s=>s.toLowerCase().replace(/[’'`ʼ"‘]/g,'’').replace(/ґ/g,'г').replace(/\s+/g,' ').trim();
+const sw=W.slice().sort((a,b)=>a.w.localeCompare(b.w,'uk'));
+const found=()=>sw.filter(w=>(!df.t||(df.t==='fav'?fav.includes(w.w):df.t==='pic'?ART[w.w]:df.t==='zno'?w.s==='z':w.k===df.t))&&(!df.a||w.w[0].toLowerCase()===df.a)&&(!df.q||nz([w.w,w.r,w.x,w.a,...w.alt].join(' ')).includes(nz(df.q))));
+const letters=[...new Set(sw.map(w=>w.w[0].toLowerCase()))].filter(x=>/[а-яіїєґ]/.test(x));
+function entry(w){return `<article class="de ${know[w.id]===1?'k':''}">${ART[w.w]?pic(w.w):''}<button class="fv" data-fav="${w.w}" aria-pressed="${fav.includes(w.w)}" aria-label="Обране: ${w.w}"><svg viewBox="0 0 24 24"><path d="M12 3l2.700 5.800 6.300.8-4.600 4.300 1.200 6.200L12 17l-5.600 3.100 1.200-6.200L3 9.600l6.300-.8z"/></svg></button><h3><span class="wr">${cap(w.w)}</span><span class="gd">${w.r}</span></h3><p>${w.x}</p><p class="x">${good(w)}</p>${w.alt[1]?`<p class="x">Також правильно: ${w.alt.slice(1).join(', ')}</p>`:''}<p class="tg">${KN[w.k]} · ${w.s==='z'?'є в тестах':'матеріали курсу'}</p></article>`}
+function dict(){$('bk0').hidden=!back;if(back)$('bkb').textContent=back==='test'?'← Повернутися до тесту':'← Повернутися до вправи';
+ const chip=(k,v)=>`<button data-t="${k}" aria-pressed="${df.t===k}">${v}</button>`;$('dt').innerHTML=chip('','Усі')+chip('zno','Лише з тестів')+Object.entries(KN).map(x=>chip(...x)).join('')+chip('pic','З малюнками')+chip('fav','Обране');
+ $('abc').innerHTML=letters.map(a=>`<button data-l="${a}" aria-pressed="${df.a===a}">${a.toUpperCase()}</button>`).join('');list()}
+function list(){const l=found();$('dn').textContent=pom(l.length);$('dgo').hidden=!l.length;$('dl').innerHTML=l.map(entry).join('')||`<p>${df.t==='fav'?'Натисни зірочку біля помилки, щоб додати її сюди.':'Нічого не знайдено. Спробуй коротше слово або вибери «Усі».'}</p>`}
+$('ds').oninput=e=>{df.q=e.target.value;if(df.q){df.a='';df.t='';dict()}else list()};
+$('dt').onclick=e=>{const b=e.target.closest('button');if(b){const x=$('dt').scrollLeft;df.t=b.dataset.t;df.a='';dict();$('dt').scrollLeft=x}};
+$('abc').onclick=e=>{const b=e.target.closest('button');if(b){const x=$('abc').scrollLeft;df.a=df.a===b.dataset.l?'':b.dataset.l;dict();$('abc').scrollLeft=x}};
+$('dgo').onclick=()=>{round('fix',found());location.hash='train'};
+$('bkb').onclick=()=>location.hash=back;
+function word(p){df={t:'',a:'',q:p};$('ds').value=p;if(location.hash!=='#dict')location.hash='dict';else{dict();scrollTo(0,0)}}
+
+/* ===== теорія ===== */
+$('syn').innerHTML=REL.filter(x=>x[2]<2).map(x=>`<div>${x[0]} <em>${x[2]==='0'?'=':'≠'}</em> ${x[1]}</div>`).join('');
+$('hom').innerHTML=[['коса','дівоча та інструмент'],['кран','водопровідний і будівельний'],['ключ','від дверей і джерело'],['бал','оцінка й танці']].map(x=>`<figure>${pic(x[0])}<figcaption><b>${cap(x[0])}</b>: ${x[1]}</figcaption></figure>`).join('');
+{const sn=new Set;$('par').tBodies[0].innerHTML=PAR.filter(p=>{const k=[p[0],p[2]].sort().join();return !sn.has(k)&&sn.add(k)}).map(p=>`<tr><td>${p[0]} — ${p[2]}</td><td><i>${p[0]}</i> — ${p[1]}<br><i>${p[2]}</i> — ${p[3]}</td></tr>`).join('')}
+$('for').innerHTML=FOR.map(x=>`<div>${x[0]} <em>=</em> ${x[1]}</div>`).join('');
+$('lk').tBodies[0].innerHTML=[['відкрити','засідання, виставку, збори, рахунок'],['відчинити','двері, вікно, хвіртку'],['розгорнути','книжку, альбом, зошит'],['розплющити','очі'],['відімкнути','замок'],['вимкнути','світло, телевізор'],['виключити','зі списку, зі складу команди'],['порушити','питання, справу'],['поставити','запитання'],['посісти','перше місце'],['здобути','освіту, перемогу'],['набути','досвіду, розголосу'],['отримати','листа, посилку'],['скласти','іспит'],['здати','зміну, речі, квартиру'],['перекласти','текст, вірш'],['перевести','через дорогу, на інше місце']].map(x=>`<tr><td>${x[0]}</td><td>${x[1]}</td></tr>`).join('');
+document.querySelectorAll('[data-art]').forEach(d=>d.innerHTML=d.dataset.art.split('|').map(p=>`<figure>${pic(p)}<figcaption><b class="wr">${cap(p)}</b><br>${BY[p].r}</figcaption></figure>`).join(''));
+const ths=[...document.querySelectorAll('.th')];$('toc').innerHTML=ths.map(a=>`<button data-th="${a.id}">${a.dataset.n}</button>`).join('');
+const thGo=id=>location.hash==='#theory'?$(id).scrollIntoView({behavior:'smooth'}):(location.hash='theory',setTimeout(()=>$(id).scrollIntoView(),60));$('toc').onclick=e=>{const b=e.target.closest('button');if(b)thGo(b.dataset.th)};
+const mark=()=>{if($('theory').hidden)return;let c=ths[0];for(const a of ths)if(a.getBoundingClientRect().top<190)c=a;if(innerHeight+scrollY>=document.documentElement.scrollHeight-4)c=ths.at(-1);for(const b of $('toc').children){const on=b.dataset.th===c.id;if(on&&!b.classList.contains('on')&&$('toc').scrollWidth>$('toc').clientWidth)$('toc').scrollTo({left:b.offsetLeft-40,behavior:'smooth'});b.classList.toggle('on',on)}};
+addEventListener('scroll',mark,{passive:true});
+
+/* ===== вправи ===== */
+const PR=PAR.map(p=>{const m=p[4].match(/\{([^|]+)\|([^}]+)\}/);return {p,b:m[1],a:m[2],l:p[4].split(m[0])[0],t:p[4].split(m[0])[1],id:'p:'+p[0]}});
+const FR=FOR.map(f=>({f,id:'f:'+f[0]})),RL=REL.map(x=>({x,id:'s:'+x[0]+'/'+x[1]})),GP=GR.map(g=>({g,id:'g:'+g[0]}));
+const NF=[['панувати','переважати'],['істотний','цілковитий'],['мірило','припис'],['занепад','провал'],['самостійний','справжній'],['складник','чинник']];
+const MODES={
+ fix:['Два варіанти','Обери слово, яке доречне в реченні.',W,'th-8'],
+ edit:['Мовний редактор','Знайди в реченні слово, через яке виникла помилка.',W,'th-8'],
+ type:['Виправ сам або сама','Помилку підкреслено. Впиши правильне слово.',W.filter(w=>w.k!=='z'&&!w.b.includes(' ')),'th-8'],
+ kind:['Діагноз','Визнач, що саме не так у вислові.',W,'th-8'],
+ pic:['Яка помилка ожила?','Художник зрозумів помилковий вислів буквально.',AR,'th-8'],
+ par:['Пастка паронімів','Два схожі слова, а підходить одне.',PR,'th-4'],
+ foreign:['Перекладач','Добери український відповідник до іншомовного слова.',FR,'th-5'],
+ rel:['Хто кому хто','Синоніми, антоніми, омоніми чи пароніми?',RL,'th-2'],
+ grp:['Машина часу','Історизм, архаїзм, неологізм чи щось інше?',GP,'th-6']};
+const ALL=[...W,...PR,...FR,...RL,...GP],IT=Object.fromEntries(ALL.map(x=>[x.id,x]));
+const weak=()=>ALL.filter(x=>know[x.id]===0);
+const nameOf=x=>x.w?`<span class="wr">${cap(x.w)}</span> → <span class="gd">${x.r}</span>`:x.p?`${cap(x.p[0])} — ${x.p[2]}`:x.f?`${cap(x.f[0])} = ${x.f[1]}`:x.x?`${cap(x.x[0])} — ${x.x[1]}`:cap(x.g[0]);
+const noteOf=x=>x.w?x.x:x.p?`<b>${x.p[0]}</b> — ${x.p[1]}; <b>${x.p[2]}</b> — ${x.p[3]}.`:x.f?`Іншомовне слово «${x.f[0]}» українською — «${x.f[1]}».`:x.x?`${RELN[x.x[2]]}. ${x.x[3]}`:`${GRN[x.g[1]]}: ${x.g[2]}.`;
+const BAR=[...Object.entries(KN).map(([k,n])=>['k'+k,n,W.filter(w=>w.k===k)]),['par','Пароніми',PR],['foreign','Іншомовні слова',FR],['rel','Групи за значенням',RL],['grp','Застарілі, нові та місцеві слова',GP]];
+function start(){$('bars').innerHTML=BAR.map(([k,n,l])=>{const p=Math.round(l.filter(x=>know[x.id]===1).length/l.length*100);return `<button data-bar="${k}" class="${p>=80?'g':''}"><span>${n}</span><em>${p}%</em><u><i style="width:${p}%"></i></u></button>`}).join('');rst()}
+function trainMenu(){D=null;$('tr').innerHTML=`<h2>Вправи</h2><p class="lead">Кожне коло — до 10 завдань із поясненням після відповіді. Спершу трапляється те, чого ще не було.</p><div class="list">${Object.entries(MODES).map(([m,v])=>{const n=v[2].filter(x=>md[m]?.[x.id]!=null).length;return `<button data-mode="${m}"><b>${v[0]}</b><em>${n} / ${v[2].length}</em><span>${v[1]}</span><div class="pbx"><i style="width:${n/v[2].length*100}%"></i></div></button>`}).join('')}</div>`}
+/* custom — власна добірка: режим кожного елемента визначає його тип */
+const own=x=>x.w?'fix':x.p?'par':x.f?'foreign':x.x?'rel':'grp';
+function round(m,custom){const s=md[m]||{},o=x=>s[x.id]==null?0:s[x.id]?2:1;const l=custom?shuf(custom):shuf(MODES[m][2]).sort((a,b)=>o(a)-o(b));D={m,l:l.slice(0,10),i:0,ok:0,w:[],custom};step();scrollTo(0,0)}
+function shell(m,ask,body){const n=D.l.length;$('tr').innerHTML=`<button class="bk" data-tm>← Усі вправи</button><div class="hdr"><h2>${D.custom?'Моя добірка':MODES[m][0]}</h2><b>${D.i+1} / ${n}</b></div><div class="pb"><i style="width:${D.i/n*100}%"></i></div><div class="card"><p class="ask">${ask}</p>${body}<div id="fb" aria-live="polite"></div></div>`}
+const gap=x=>`<div class="show sm"><span>${x.l}<span class="gp" id="gw">&nbsp;&nbsp;&nbsp;&nbsp;</span>${x.t}</span></div>`;
+/* o — варіанти: [текст, правильний?, пояснення] */
+function choice(m,ask,show,o,mix=1){D.o=mix?shuf(o):o;shell(m,ask,`${show}<div class="pk c2">${D.o.map((x,i)=>`<button data-a="${i}">${x[0]}</button>`).join('')}</div>`)}
+function step(){const x=D.l[D.i],m=D.cm=D.custom?own(x):D.m;D.done=false;
+ if(m==='fix')return choice(m,'Який варіант правильний?',gap(x),[[x.b,1,''],[x.a,0,KN[x.k]]]);
+ if(m==='par')return choice(m,'Яке слово доречне?',gap(x),[[x.b,1,`${x.p[0]} — ${x.p[1]}`],[x.a,0,`${x.p[2]} — ${x.p[3]}`]]);
+ if(m==='kind')return choice(m,'Що не так у цьому вислові?',`<div class="show"><b class="big">${cap(x.w)}</b></div>`,Object.keys(KN).map(k=>[KN[k],k===x.k,KH[k]]),0);
+ if(m==='pic')return choice(m,'Який помилковий вислів намальовано?',`<div class="pic">${pic(x.w)}</div>`,[[cap(x.w),1,''],...shuf(AR.filter(y=>y!==x)).slice(0,3).map(y=>[cap(y.w),0,'правильно: '+y.r])]);
+ if(m==='foreign'){const r=[];for(const y of shuf(FOR)){if(r.length===3)break;if(y[1]!==x.f[1]&&!NF.some(n=>n.includes(y[1])&&n.includes(x.f[1])))r.push(y)}return choice(m,'Добери український відповідник.',`<div class="show"><b class="big">${cap(x.f[0])}</b></div>`,[[cap(x.f[1]),1,''],...r.map(y=>[cap(y[1]),0,'це '+y[0]])])}
+ if(m==='rel')return choice(m,'Ким слова доводяться одне одному?',`<div class="show"><b class="big">${x.x[0]}</b><b class="big">${x.x[1]}</b></div>`,RELN.map((n,i)=>[n,i===+x.x[2],RELH[i]]),0);
+ if(m==='grp')return choice(m,'До якої групи належить слово?',`<div class="show"><b class="big">${cap(x.g[0])}</b></div><p style="text-align:center;margin:-14px 0 22px">${cap(x.g[2])}</p>`,Object.keys(GRN).map(k=>[GRN[k],k===x.g[1],GRH[k]]),0);
+ if(m==='edit'){const tk=(s,f)=>s.split(/\s+/).filter(Boolean).map(w=>[w,f]);let L0=tk(x.l,0),A=tk(x.a,1),T=x.t;const p=T.match(/^[^\s]+/);if(p)A[A.length-1][0]+=p[0];T=tk(p?T.slice(p[0].length):T,0);if(x.l&&!/\s$/.test(x.l)&&L0.length){const q=L0.pop()[0];A[0][0]=q+A[0][0]}D.tk=[...L0,...A,...T];return shell(m,x.k==='z'?'У реченні є зайве слово або повтор. Натисни на вислів із помилкою.':'Натисни на помилкове слово.',`<div class="ed">${D.tk.map((w,i)=>`<button data-a="${i}">${w[0]}</button>`).join(' ')}</div>`)}
+ if(m==='type'){shell(m,'Впиши правильне слово замість підкресленого.',`<div class="show sm"><span>${x.l}<span class="bad" id="gw">${x.a}</span>${x.t}</span></div><form class="ty" id="tf"><input id="ti" aria-label="Правильне слово" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done"><button class="btn">Перевірити</button><button type="button" class="btn gh" id="hn">Перша літера</button></form>`);if(matchMedia('(hover:hover)').matches)$('ti').focus();$('hn').onclick=()=>{$('ti').value=x.b[0].toLowerCase();$('ti').focus();$('hn').disabled=true};
+  $('tf').onsubmit=e=>{e.preventDefault();if(D.done)return;const v=nz($('ti').value);if(!v)return $('ti').focus();const ok=x.alt.some(a=>nz(a)===v);$('ti').disabled=true;$('ti').classList.add(ok?'ok':'no');$('gw').outerHTML=`<b class="gd">${ok?x.alt.find(a=>nz(a)===v):x.b}</b>`;$('tf').querySelectorAll('.btn').forEach(b=>b.hidden=true);fin(ok,x,ok?'Правильно':`Правильно: ${x.alt.join(' або ')}`)}}}
+function fin(ok,x,head,extra=''){D.done=true;if(ok)D.ok++;else D.w.push(x);(md[D.cm]??={})[x.id]=ok?1:0;store.set('modes',md);learn(x.id,ok);badge();const z=D.i+1>=D.l.length;
+ $('fb').innerHTML=`<div class="fb ${ok?'ok':'no'}"><b>${head||(ok?'Правильно':'Неправильно')}</b><p><b>${nameOf(x)}</b></p><p>${noteOf(x)}</p>${x.w?`<p>${good(x)}</p>`:''}${extra}</div><div class="row act">${x.w?`<button class="btn gh" data-word="${x.w}">У словнику</button>`:`<button class="btn gh" data-gth="${MODES[D.cm][3]}">Правило</button>`}<button class="btn" id="nx">${z?'Результат':'Далі'}</button></div>`;
+ $('nx').onclick=()=>{D.i++;z?done():step();scrollTo(0,0)};$('nx').focus({preventScroll:true});$('fb').scrollIntoView({block:'nearest',behavior:'smooth'})}
+function pick(b){const x=D.l[D.i],a=+b.dataset.a,bs=[...document.querySelectorAll('#tr [data-a]')];
+ if(D.cm==='edit'){const ok=!!D.tk[a][1];bs.forEach((q,i)=>{q.disabled=true;if(D.tk[i][1])q.classList.add('ok')});if(!ok)b.classList.add('no');return fin(ok,x,ok?'Помилку знайдено':'Помилка в іншому місці',ok?'':`<p>Слово «${b.textContent.replace(/[.,:!?«»]/g,'')}» тут доречне.</p>`)}
+ bs.forEach((q,i)=>{const o=D.o[i];q.disabled=true;if(o[1])q.classList.add('ok');else if(q===b)q.classList.add('no');if(o[2])q.insertAdjacentHTML('beforeend',`<small>${o[2]}</small>`)});if($('gw'))$('gw').textContent=x.b;fin(!!D.o[a][1],x)}
+function done(){const n=D.l.length,m=D.m,w=D.w,c=D.custom;$('tr').innerHTML=`<button class="bk" data-tm>← Усі вправи</button><div class="card"><div class="rs"><b>${D.ok}/${n}</b><div><h2>${D.ok===n?'Без жодної помилки':D.ok>=n*.7?'Майже все правильно':'Варто пройти ще коло'}</h2><p class="lead">${w.length?'Ось що варто повторити.':'Можна переходити до нових завдань.'}</p></div></div>${w.length?`<div class="er">${w.map(x=>`<div><b>${nameOf(x)}</b><p>${noteOf(x)}</p></div>`).join('')}</div>`:''}<div class="row act"><button class="btn gh" data-tm>Інша вправа</button><button class="btn" id="ag">Наступне коло</button></div></div>`;D={end:1};$('ag').onclick=()=>round(m,c)}
+$('tr').onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;if(d.tm!=null){trainMenu();scrollTo(0,0)}else if(d.mode)round(d.mode);else if(d.a!=null&&!D.done)pick(b)};
+
+/* ===== тести ===== */
+const TOP={e:'Лексичні помилки',s:'Синоніми й антоніми',p:'Пароніми та доречне слово',i:'Іншомовні слова',w:'Значення й групи слів'};
+const SRC={z:'zno.osvita.ua',d:'zno.osvita.ua, НМТ',a:'У форматі НМТ'};
+const keep=()=>store.set('run',S),pts=q=>q.m?4:1,got=(q,a)=>q.m?q.l.filter((r,i)=>a&&a[i]===L.indexOf(r[1])).length:a===q.a?1:0,full=(q,a)=>q.m?!!a&&q.l.every((_,i)=>a[i]!=null):a!=null;
+const log=(q,a)=>{seen[q.id]=got(q,a)===pts(q)?1:0;store.set('seen',seen);badge()};
+const pct=t=>{const l=BANK.filter(q=>q.t===t);return Math.round(l.filter(q=>seen[q.id]===1).length/l.length*100)};
+const mk=(mode,list,title)=>{S={mode,list:list.map(q=>q.id),title,i:0,a:{},d:{},end:mode==='sim'?Date.now()+15*60e3:0,fin:false};keep();location.hash==='#test'?test():location.hash='test';scrollTo(0,0)};
+const topic=k=>mk('t',shuf(BANK.filter(q=>q.t===k)),TOP[k]);
+const sim=()=>{const f=(k,m,n)=>shuf(BANK.filter(q=>q.t===k&&!!q.m===m)).slice(0,n);mk('sim',[...f('e',false,4),...f('s',false,2),...f('p',false,1),...f('i',false,1),...f('w',false,1),...f('s',true,1),...f('i',true,1)],'Міні-НМТ')};
+function test(){clearInterval(tick);if(!S)return testMenu();if(S.mode==='sim'&&!S.fin){if(Date.now()>=S.end)return finish();tick=setInterval(clock,1000)}S.fin?result():task()}
+function clock(){const t=Math.max(0,Math.ceil((S.end-Date.now())/1000)),e=$('tm');if(e){e.textContent=`${t/60|0}:${String(t%60).padStart(2,'0')}`;e.classList.toggle('hot',t<60)}if(!t)finish()}
+function testMenu(){clearInterval(tick);const run=S&&!S.fin;$('te').innerHTML=`<h2>Тести у форматі НМТ</h2><p class="lead">У тематичному тесті розбір одразу, у міні-НМТ — наприкінці.</p><div class="list">
+ ${run?`<button data-cont style="grid-column:1/-1;border-color:var(--p);background:#fff3cd"><b>Продовжити: ${S.title}</b><em>${Object.keys(S.a).length} / ${S.list.length}</em><span>Незавершений тест збережено на цьому пристрої.</span></button>`:''}
+ <button class="big" data-sim><b>Міні-НМТ</b><em>${bestS!=null?`найкраще ${bestS} / 17`:'15 хвилин'}</em><span>9 завдань з однією відповіддю та 2 на логічні пари. Максимум 17 балів.</span></button>
+ ${Object.entries(TOP).map(([k,v])=>`<button data-topic="${k}"><b>${v}</b><em>${pct(k)}%</em><span>${zav(BANK.filter(q=>q.t===k).length)}</span></button>`).join('')}
+ <button data-mix><b>Марафон</b><em></em><span>Усі ${zav(BANK.length)} впереміш, із розбором після кожного</span></button></div>`}
+function qHTML(q,a,open,num){const box=(i,j)=>{const p=q.m?a&&a[i]===j:a===j,c=open?(q.m?L.indexOf(q.l[i][1])===j:q.a===j)?'ok':p?'no':'':'';return `<button class="bx ${c}" data-r="${i}" data-j="${j}" aria-pressed="${!!p}" aria-label="${q.m?`Рядок ${i+1}, `:''}відповідь ${L[j]}" ${open?'disabled':''}></button>`};
+ const n=q.m?q.v.length:q.o.length,th=`<tr>${q.m?'<th></th>':''}${[...L.slice(0,n)].map(x=>`<th>${x}</th>`).join('')}</tr>`;
+ const body=q.m?`<div class="mm"><div>${q.l.map((r,i)=>`<p><b>${i+1}</b><span>${r[0]}</span></p>`).join('')}</div><div>${q.v.map((v,j)=>`<p><b>${L[j]}</b><span>${v}</span></p>`).join('')}</div></div>`
+ :`<div class="op">${q.o.map((o,j)=>`<button data-r="0" data-j="${j}" class="${open?j===q.a?'ok':j===a?'no':'':a===j?'sel':''}" ${open?'disabled':''}><b>${L[j]}</b><span>${o[0]}</span>${open?`<small>${o[1]}</small>`:''}</button>`).join('')}</div>`;
+ const blank=`<div class="ans"><p>${open?'Бланк відповіді':'Познач відповідь:'}</p><table class="bl">${th}${q.m?q.l.map((_,i)=>`<tr><td class="rn">${i+1}</td>${q.v.map((_,j)=>`<td>${box(i,j)}</td>`).join('')}</tr>`).join(''):`<tr>${q.o.map((_,j)=>`<td>${box(0,j)}</td>`).join('')}</tr>`}</table></div>`;
+ let fb='';if(open){const g=got(q,a),ok=g===pts(q);fb=`<div class="fb ${ok?'ok':'no'}"><b>${ok?'Правильно':q.m?`Правильних пар: ${g} з 4`:a==null?`Без відповіді. Правильно: ${L[q.a]}`:`Неправильно. Відповідь: ${L[q.a]}`}</b>${q.m?q.l.map((r,i)=>`<p><b>${i+1} — ${r[1]}.</b> ${r[2]}</p>`).join('')+`<p>${q.d}</p>`:''}<p>${q.r}</p></div>`}
+ return `<div class="meta"><b>Завдання ${num}</b><span>${SRC[q.s]}</span><span>${pl(pts(q),'бал','бали','балів')}</span></div><p class="qq">${q.q}</p>`+body+blank+fb}
+function task(){const q=Q(S.list[S.i]),a=S.a[q.id],open=!!S.d[q.id],n=S.list.length,z=S.i===n-1,all=S.list.every(i=>S.d[i]);
+ $('te').innerHTML=`<button class="bk" data-tm>← Усі тести</button><div class="hdr"><h2>${S.title}</h2>${S.mode==='sim'?'<span class="tm" id="tm" role="timer"></span>':`<b>${S.i+1} / ${n}</b>`}</div>
+ <div class="strip ${n>20?'lg':''}" role="group" aria-label="Номери завдань">${S.list.map((id,i)=>{const y=Q(id),c=S.d[id]?got(y,S.a[id])===pts(y)?'ok':'no':full(y,S.a[id])?'an':'';return `<button data-go="${i}" class="${c}" aria-current="${i===S.i}" aria-label="Завдання ${i+1}">${i+1}</button>`}).join('')}</div>
+ <div class="card">${qHTML(q,a,open,S.i+1)}<div class="row act">${S.mode==='sim'?`${z?'':'<button class="btn" data-next>Наступне</button>'}<button class="btn ${z?'':'gh'}" data-fin>Завершити тест</button>`:open?`${S.list.length>20&&!all?'<button class="btn gh" data-fin>Завершити</button>':''}<button class="btn" ${all?'data-fin':'data-next'}>${all?'Результат':'Далі'}</button>`:`<button class="btn" data-chk ${full(q,a)?'':'disabled'}>Відповісти</button>`}</div><p id="wn" role="status" style="text-align:right;margin-top:8px"></p></div>`;const st=document.querySelector('.strip.lg');if(st)st.scrollLeft=st.children[S.i].offsetLeft-st.offsetLeft-120;if(S.mode==='sim')clock()}
+function mark1(b){const q=Q(S.list[S.i]),j=+b.dataset.j;if(q.m){const a=S.a[q.id]||(S.a[q.id]=[null,null,null,null]),r=+b.dataset.r,w=a.indexOf(j);if(w>=0&&w!==r)a[w]=null;a[r]=a[r]===j?null:j}else S.a[q.id]=j;keep();const s=b.className.startsWith('bx');task();document.querySelector('#te '+(s?`.bx[data-r="${b.dataset.r}"][data-j="${j}"]`:`.op [data-j="${j}"]`))?.focus({preventScroll:true})}
+function check(){const q=Q(S.list[S.i]);S.d[q.id]=1;log(q,S.a[q.id]);keep();task();document.querySelector('#te .fb').scrollIntoView({block:'nearest',behavior:'smooth'});document.querySelector('#te .act .btn:last-child')?.focus({preventScroll:true})}
+function next(){const n=S.list.length;for(let k=1;k<=n;k++){const i=(S.i+k)%n;if(S.mode==='sim'?k===1:!S.d[S.list[i]]){S.i=i;break}}keep();task();scrollTo(0,0)}
+function finish(ask){if(ask&&S.mode==='sim'){const m=S.list.filter(i=>!full(Q(i),S.a[i])).length;if(m&&!S.sure){S.sure=1;$('wn').textContent=`Без повної відповіді: ${zav(m)}. Натисни ще раз, щоб завершити.`;return}}
+ clearInterval(tick);if(S.mode==='sim'&&!S.fin){S.list.forEach(i=>log(Q(i),S.a[i]));const g=S.list.reduce((s,i)=>s+got(Q(i),S.a[i]),0);if(!(bestS>=g)){bestS=g;store.set('sim',g)}}if(S.mode!=='sim')S.list=S.list.filter(i=>S.d[i]);S.fin=true;keep();if(!$('test').hidden){result();scrollTo(0,0)}}
+function result(){const l=S.list.map(Q),g=l.reduce((s,q)=>s+got(q,S.a[q.id]),0),m=l.reduce((s,q)=>s+pts(q),0),p=g/m;
+ $('te').innerHTML=`<button class="bk" data-tm>← Усі тести</button><div class="card"><div class="rs"><b>${g}/${m}</b><div><h2>${p===1?'Максимальний результат':p>=.8?'Сильний результат':p>=.5?'База є, лишилися пастки':'Почни з теорії та словника'}</h2><p class="lead">${S.title}. Нижче — розбір кожного завдання.</p></div></div><div class="row act"><a class="btn gh" href="#mistakes">До помилок</a><button class="btn" data-again>Пройти ще раз</button></div></div>${l.map((q,i)=>`<div class="rv">${qHTML(q,S.a[q.id],true,i+1)}</div>`).join('')}`}
+$('te').onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;if(d.tm!=null){testMenu();scrollTo(0,0)}else if(d.cont!=null){test();scrollTo(0,0)}else if(d.mix!=null)mk('t',shuf(BANK),'Марафон');else if(d.go){S.i=+d.go;keep();task()}else if(d.next!=null)next();else if(d.chk!=null)check();else if(d.fin!=null)finish(1);else if(d.again!=null){S.mode==='sim'?sim():mk('t',shuf(S.list.map(Q)),S.title)}else if(d.j&&S&&!S.fin)mark1(b)};
+
+/* ===== скидання прогресу ===== */
+const has=()=>!!(Object.keys(know).length||Object.keys(seen).length||Object.keys(md).length||S||bestS!=null);
+function rst(st){document.querySelectorAll('.rst').forEach(e=>e.innerHTML=st==='ask'?`<div class="q0" role="alertdialog" aria-label="Скинути прогрес"><b>Скинути весь прогрес?</b><p>Зникнуть засвоєні слова, результати вправ і тестів, помилки та незавершений тест. Повернути їх не вдасться. Записи в «Обраному» залишаться.</p><div class="row"><button class="btn del" data-rst="yes">Так, почати спочатку</button><button class="btn gh" data-rst="">Скасувати</button></div></div>`:st==='yes'?'<p class="dn" role="status">Прогрес скинуто. Можна починати спочатку.</p>':has()?'<button class="btn gh" data-rst="ask">Скинути прогрес</button>':'')}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-rst]');if(!b)return;const v=b.dataset.rst,home=!$('start').hidden;
+ if(v==='yes'){clearInterval(tick);know={};seen={};md={};bestS=null;D=null;S=null;back='';for(const[k,x]of[['know',{}],['seen',{}],['modes',{}],['sim',null],['run',null]])store.set(k,x);hq=shuf(AR);hi=0;hero();start();mistakes();badge()}
+ rst(v);const f=document.querySelector((home?'#start':'#mistakes')+' .rst');(f.querySelector(v==='ask'?'[data-rst=""]':'button')||f).focus?.({preventScroll:true});f.scrollIntoView({block:'nearest'})});
+
+/* ===== повторення ===== */
+function mistakes(){const l=mist(),w=weak();$('mi').innerHTML=`<h2>Повторення</h2>${l.length||w.length?`<p class="lead">Слова й тестові завдання, у яких була помилка. Після правильної відповіді вони зникнуть зі списку.</p><div class="row" style="margin-top:20px">${w.length?`<button class="btn" id="wgo">Повторити слова: ${w.length}</button>`:''}${l.length?`<button class="btn gh" id="mgo">Розв’язати тести: ${l.length}</button>`:''}</div><div class="er">${w.map(x=>`<div style="background:var(--lav)"><b style="color:var(--dk)">${nameOf(x)}</b><p>${noteOf(x)}</p></div>`).join('')}</div>`:'<p class="lead">Поки що порожньо. Тут з’являться слова й завдання, у яких ти помилишся.</p><div class="row" style="margin-top:20px"><a class="btn" href="#train">Перейти до вправ</a></div>'}<div class="rst"></div>`;rst();
+ if(w.length)$('wgo').onclick=()=>{round('fix',w);location.hash='train'};if(l.length)$('mgo').onclick=()=>mk('t',shuf(l),'Робота над помилками')}
+
+/* ===== навігація ===== */
+$('map').innerHTML=[['dict',W.length,'Словник помилок',`${W.filter(w=>w.s==='z').length} із тестів НМТ і ЗНО`],['theory',ths.length,'Теорія','розділів із таблицями'],['train',Object.keys(MODES).length,'Вправи','видів із поясненнями'],['test',BANK.length,'Тести НМТ','завдань із розбором варіантів']].map(x=>`<a href="#${x[0]}"><b>${x[1]}</b><strong>${x[2]}</strong><span>${x[3]}</span></a>`).join('');
+document.addEventListener('click',e=>{const b=e.target.closest('[data-topic],[data-sim],[data-word],[data-fav],[data-bar],[data-gth]');if(!b)return;const d=b.dataset;
+ if(d.topic)topic(d.topic);else if(d.sim!=null)sim();else if(d.word)word(d.word);else if(d.gth)thGo(d.gth);
+ else if(d.bar){if(d.bar[0]==='k'){df={t:d.bar[1],a:'',q:''};$('ds').value='';location.hash='dict'}else{round(d.bar);location.hash='train'}}
+ else{fav=fav.includes(d.fav)?fav.filter(x=>x!==d.fav):[...fav,d.fav];store.set('fav',fav);b.setAttribute('aria-pressed',fav.includes(d.fav));if(df.t==='fav')list()}});
+document.addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey||e.target.closest('input'))return;const j='123456'.indexOf(e.key);if(j<0)return;const s=!$('test').hidden?'#te .op [data-j]':!$('train').hidden?'#tr .pk [data-a]':'';const b=s&&document.querySelectorAll(s)[j];if(b&&!b.disabled)b.click()});
+const V=['start','dict','theory','train','test','mistakes'];let cur='';
+function route(){const v=V.includes(location.hash.slice(1))?location.hash.slice(1):'start';
+ if(v==='dict')back=cur==='train'&&D&&!D.end?'train':cur==='test'&&S&&!S.fin?'test':cur==='dict'?back:'';cur=v;
+ V.forEach(x=>$(x).hidden=x!==v);clearInterval(tick);document.querySelectorAll('#nav a').forEach(a=>a.getAttribute('href')==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+ ({start,dict,theory:mark,train:()=>D&&!D.end||trainMenu(),test,mistakes})[v]();badge();scrollTo(0,0)}
+addEventListener('hashchange',route);hero();route();
+}
+
+</script>
+</body>
+</html>
